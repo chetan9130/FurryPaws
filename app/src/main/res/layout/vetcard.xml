@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:cardElevation="12dp"
+    app:cardCornerRadius="16sp"
+    android:layout_margin="16sp"
+    android:backgroundTint="#FFD5D5"
+    android:gravity="center_horizontal">
+
+    <!-- Content inside the CardView -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Type -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Name: "
+            android:textColor="@color/black"
+            android:textSize="16sp" />
+
+        <TextView
+            android:layout_width="213dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="50sp"
+            android:layout_marginTop="-21sp"
+            android:textColor="@color/black"
+            android:id="@+id/namevet"
+            android:textSize="16sp" />
+
+
+        <!-- Breed -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/black"
+            android:text="Address:"
+            android:textSize="16sp" />
+        <TextView
+            android:layout_width="213dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="65sp"
+            android:layout_marginTop="-21sp"
+            android:textColor="@color/black"
+            android:id="@+id/add"
+            android:textSize="16sp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/black"
+
+            android:text="Number:"
+            android:textSize="16sp" />
+        <TextView
+            android:layout_width="213dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="65sp"
+            android:layout_marginTop="-21sp"
+            android:textColor="@color/black"
+
+
+            android:id="@+id/num"
+            android:textSize="16sp" />
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>
+

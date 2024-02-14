@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Third"
+    android:background="@drawable/paws4">
+
+    <ImageButton
+        android:id="@+id/imageButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="150dp"
+        android:src="@drawable/dog"
+        android:backgroundTint="#fff"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignBottom="@+id/imageButton"
+        android:layout_marginStart="-100dp"
+        android:layout_marginBottom="-27dp"
+        android:layout_toEndOf="@+id/imageButton"
+        android:text="Dogs"
+        android:textColor="#000"
+        android:textSize="16dp" />
+
+    <ImageButton
+        android:id="@+id/imageButton2"
+        android:layout_width="wrap_content"
+
+        android:backgroundTint="#fff"
+        android:layout_height="wrap_content"
+        android:layout_alignEnd="@+id/imageButton"
+        android:layout_marginTop="150dp"
+        android:layout_marginEnd="-252dp"
+        android:src="@drawable/cat" />
+
+    <TextView
+        android:layout_width="70dp"
+        android:layout_height="wrap_content"
+        android:layout_alignBottom="@+id/imageButton"
+        android:layout_marginStart="162dp"
+        android:layout_marginBottom="-27dp"
+        android:layout_toEndOf="@+id/imageButton"
+        android:textColor="#000"
+        android:text="Cats"
+        android:textSize="16dp" />
+
+    <ImageButton
+        android:id="@+id/imageButton3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="300dp"
+        android:src="@drawable/bird"
+        android:backgroundTint="#fff"/>
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignBottom="@+id/imageButton"
+        android:layout_marginStart="-91dp"
+        android:layout_marginBottom="-183dp"
+        android:layout_toEndOf="@+id/imageButton"
+        android:textColor="#000"
+        android:text="Birds"
+        android:textSize="16dp" />
+
+    <Button
+        android:id="@+id/vets"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="200sp"
+        android:layout_marginTop="300sp"
+        android:text="Vets and Medicine"
+        android:backgroundTint="#FFD5D5"
+        android:textColor="@color/black"
+        android:textSize="29sp"/>
+
+
+    <TextView
+        android:id="@+id/tv1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignBottom="@+id/textView"
+        android:layout_centerHorizontal="true"
+        android:textColor="#000"
+
+        android:layout_marginBottom="-41dp"
+        android:text="Trending"
+        android:textSize="20dp" />
+
+    <ImageButton
+        android:id="@+id/bn1"
+        android:layout_width="wrap_content"
+
+        android:layout_height="wrap_content"
+        android:src="@drawable/pie"
+        android:layout_below="@+id/tv1"
+        android:layout_marginTop="50sp"
+        android:layout_centerHorizontal="true"
+        android:backgroundTint="#fff"/>
+
+
+    <TextView
+        android:id="@+id/tv2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignBottom="@+id/textView"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="-229dp"
+        android:textColor="#000"
+
+        android:text="Market Rate"
+        android:textSize="20dp"
+        />
+    <ImageButton
+        android:id="@+id/bn2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/graph"
+        android:layout_below="@+id/tv2"
+        android:layout_marginTop="230sp"
+        android:layout_centerHorizontal="true"
+        android:backgroundTint="#fff"/>
+
+    <ImageButton
+        android:id="@+id/acc1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="349sp"
+        android:layout_marginTop="18sp"
+        android:backgroundTint="#CC8356"
+        android:src="@drawable/baseline_account_circle_24" />
+
+
+</RelativeLayout>

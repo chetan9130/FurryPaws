@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".SellerHome"
+    android:background="@drawable/paws4">
+  <Button
+      android:id="@+id/bn1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="New Post"
+      android:layout_centerHorizontal="true"
+      android:layout_marginTop="200sp"
+      android:backgroundTint="#FFD5D5"
+      android:textColor="@color/black"
+      android:textSize="20sp"
+      />
+    <Button
+        android:id="@+id/bn2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="View Post"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@id/bn1"
+        android:backgroundTint="#FFD5D5"
+        android:textColor="@color/black"
+        android:textSize="20sp"
+        />
+    <Button
+        android:id="@+id/bn3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Edit Post"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@id/bn2"
+        android:backgroundTint="#FFD5D5"
+        android:textColor="@color/black"
+        android:textSize="20sp"
+        />
+  <TextView
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="Trending"
+      android:layout_marginTop="400sp"
+      android:layout_marginLeft="10dp"
+      android:textSize="30dp"/>
+  <ImageButton
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:src="@drawable/pie"
+      android:layout_centerHorizontal="true"
+      android:layout_marginTop="445dp"
+      android:backgroundTint="#fff"/>
+  <TextView
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="Market Rate"
+      android:layout_marginLeft="10dp"
+      android:layout_marginTop="600sp"
+      android:textSize="30dp"/>
+  <ImageButton
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:src="@drawable/graph"
+      android:layout_centerHorizontal="true"
+      android:layout_marginTop="660sp"
+      android:backgroundTint="#fff"/>
+  <ImageButton
+      android:id="@+id/acc1"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginLeft="349sp"
+      android:layout_marginTop="18sp"
+      android:backgroundTint="#CC8356"
+      android:src="@drawable/baseline_account_circle_24" />
+
+</RelativeLayout>

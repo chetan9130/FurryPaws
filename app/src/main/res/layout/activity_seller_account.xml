@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Account"
+    android:background="@drawable/paws4">
+
+    <Button
+        android:id="@+id/logout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Log Out"
+        android:backgroundTint="#FFD5D5"
+        android:textSize="20sp"
+        android:textColor="#000000"
+        android:layout_marginTop="480sp"
+        android:layout_centerHorizontal="true"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Account Info"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="220sp"
+        android:textSize="36sp"
+
+        />
+
+    <TextView
+        android:id="@+id/textView2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="290sp"
+        android:text="User ID :"
+        android:textSize="28sp" />
+    <TextView
+        android:id="@+id/email"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="330sp"
+        android:textSize="28sp"
+        />
+
+    <TextView
+        android:id="@+id/sw1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/textView2"
+        android:layout_marginTop="45dp"
+        android:text="Switch to"
+        android:layout_centerHorizontal="true"
+        android:textSize="28sp" />
+
+    <Button
+        android:id="@+id/bn1"
+        android:layout_width="258dp"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/sw1"
+        android:layout_centerHorizontal="true"
+        android:text="Buyer"
+        android:textColor="#000000"
+        android:backgroundTint="#FFD5D5"
+        android:textSize="25sp" />
+
+
+
+</RelativeLayout>

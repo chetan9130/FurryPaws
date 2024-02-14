@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Second"
+    android:background="@drawable/paws3"
+    >
+
+    <Button
+        android:id="@+id/bn1"
+        android:layout_width="277dp"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="458dp"
+        android:backgroundTint="#FFD5D5"
+        android:text="Buyer Login"
+        android:textColor="#000000"
+        android:textSize="32dp" />
+
+    <Button
+        android:id="@+id/bn2"
+        android:layout_width="275dp"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_alignBottom="@+id/bn1"
+        android:layout_marginTop="124dp"
+        android:layout_marginBottom="-89dp"
+        android:backgroundTint="#FFD5D5"
+        android:text="Seller Login"
+        android:textColor="#000000"
+        android:textSize="32dp" />
+
+</RelativeLayout>

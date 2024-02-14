@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:background="@drawable/paws2">
+
+
+    <EditText
+        android:id="@+id/edit1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+
+        android:layout_marginTop="400dp"
+        android:background="@drawable/rounded_corner"
+        android:hint="Name"
+        android:padding="18dp" />
+    <EditText
+        android:id="@+id/edit2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/edit1"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/rounded_corner"
+        android:hint="Email"
+        android:padding="18dp" />
+
+    <EditText
+        android:id="@+id/edit3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="550dp"
+        android:background="@drawable/rounded_corner"
+        android:hint="Password"
+        android:inputType="textPassword"
+        android:padding="18dp" />
+
+
+    <Button
+        android:id="@+id/b1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/edit3"
+        android:layout_marginTop="22dp"
+        android:backgroundTint="#FFD5D5"
+        android:text="Submit"
+        android:textColor="#000000"
+        android:textSize="32dp" />
+
+    <Button
+        android:id="@+id/b2"
+        android:layout_width="172dp"
+        android:layout_height="wrap_content"
+
+        android:layout_alignBottom="@+id/b1"
+
+        android:layout_marginBottom="-114dp"
+        android:backgroundTint="#FFD5D5"
+        android:text="Guest"
+        android:textColor="#000000"
+        android:textSize="32dp" />
+
+    <Button
+        android:id="@+id/b3"
+        android:layout_width="164dp"
+        android:layout_height="wrap_content"
+
+        android:layout_alignEnd="@+id/b2"
+
+        android:layout_alignBottom="@+id/b2"
+        android:layout_marginEnd="-187dp"
+        android:layout_marginBottom="0dp"
+        android:backgroundTint="#FFD5D5"
+        android:text="Login"
+        android:textColor="#000000"
+        android:textSize="32dp" />
+
+
+</RelativeLayout>

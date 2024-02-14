@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:background="@drawable/login"
+    >
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Buyer Login"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="280sp"
+        android:textSize="36sp"/>
+
+    <EditText
+        android:id="@+id/edit2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/edit3"
+        android:layout_marginTop="-144dp"
+        android:layout_marginBottom="-400dp"
+        android:background="@drawable/rounded_corner"
+        android:hint="Email"
+        android:padding="18dp" />
+
+    <EditText
+        android:id="@+id/edit3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="450dp"
+        android:background="@drawable/rounded_corner"
+        android:hint="Password"
+        android:inputType="textPassword"
+        android:padding="18dp" />
+
+    <Button
+        android:id="@+id/bn1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+
+        android:layout_alignBottom="@+id/edit3"
+
+        android:layout_marginBottom="-98dp"
+        android:backgroundTint="#FFD5D5"
+        android:text="Login"
+        android:textColor="#000000"
+        android:textSize="32dp" />
+
+
+</RelativeLayout>
