@@ -5,7 +5,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".trending"
-    android:background="@drawable/paws4">
+    android:background="@drawable/paws4"
+    >
 
     <TextView
         android:layout_width="wrap_content"
@@ -14,11 +15,14 @@
         android:layout_centerHorizontal="true"
         android:layout_marginTop="130sp"
         android:textSize="40sp"/>
-    <ListView
-        android:id="@+id/lv1"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="180sp"/>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rc1"
+        android:layout_marginTop="200sp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+
+
 
 
 </RelativeLayout>

@@ -36,9 +36,9 @@ public class Login extends AppCompatActivity {
                     if(checkemailpass==true) {
                         Toast.makeText(Login.this, "Login Sucessfully", Toast.LENGTH_SHORT).show();
                         Intent intent=new Intent(Login.this, Third.class);
-                        Bundle bundle = new Bundle();
-                        bundle.putString("KEY_USERNAME", username);
-                        intent.putExtras(bundle);
+//                       // Bundle bundle = new Bundle();
+//                        bundle.putString("KEY_USERNAME", username);
+//                        intent.putExtras(bundle);
                         startActivity(intent);
                         finish();
 

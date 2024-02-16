@@ -17,14 +17,16 @@ public class DBHelper extends SQLiteOpenHelper {
     @Override
     public void onCreate(SQLiteDatabase FP) {
         FP.execSQL("create Table user(Username TEXT primary key,Email TEXT,Password TEXT)");
-        FP.execSQL("create Table dogs(Image BYTE,Type TEXT ,Breed TEXT,Age TEXT,Color TEXT,Gender TEXT,Vaccination TEXT,Deworming TEXT,Certificate TEXT,List TEXT)");
-
+        FP.execSQL("create Table dogs(Image BYTE,Type TEXT ,Breed TEXT,Age TEXT,Color TEXT,Price TEXT,Owner TEXT,PhoneNo TEXT,Gender TEXT,Vaccination TEXT,Deworming TEXT,Certificate TEXT,List TEXT)");
+        FP.execSQL("create Table request(Type TEXT primary key,Breed TEXT,Contact TEXT)");
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase FP, int oldVersion, int newVersion) {
         FP.execSQL("drop Table if exists user");
         FP.execSQL("drop Table if exists dogs");
+        FP.execSQL("drop Table if exists request");
+
 
     }
 
@@ -54,16 +56,9 @@ public class DBHelper extends SQLiteOpenHelper {
     }
 
 
-
-
-
-
-
-
-
-    public Boolean insertData(byte[] imageInByte,String type1, String breed, String age, String color, String male, String vacc1, String dew1, String cer1, String sell1) {
+    public Boolean insertData(byte[] imageInByte, String type1, String breed, String age, String color, String price, String owner, String mono, String male, String vacc1, String dew1, String cer1, String sell1) {
         SQLiteDatabase FP = this.getWritableDatabase();
-       ContentValues contentValues = new ContentValues();
+        ContentValues contentValues = new ContentValues();
         contentValues.put("Image", imageInByte);
 
         contentValues.put("Type", type1);
@@ -71,6 +66,9 @@ public class DBHelper extends SQLiteOpenHelper {
         contentValues.put("Breed", breed);
         contentValues.put("Age", age);
         contentValues.put("Color", color);
+        contentValues.put("Price", price);
+        contentValues.put("Owner", owner);
+        contentValues.put("PhoneNo", mono);
         contentValues.put("Gender", male);
 
         contentValues.put("Vaccination", vacc1);
@@ -82,35 +80,66 @@ public class DBHelper extends SQLiteOpenHelper {
         contentValues.put("List", sell1);
 
 
-        long result= FP.insert("dogs", null, contentValues);
-        if(result==-1) {
+        long result = FP.insert("dogs", null, contentValues);
+        if (result == -1) {
             return false;
-        }
-        else{
+        } else {
             return true;
         }
     }
+    public boolean insertrData(String type, String breed, String con) {
+        SQLiteDatabase FP = this.getWritableDatabase();
+        ContentValues contentValues = new ContentValues();
+        contentValues.put("Type", type);
+        contentValues.put("Breed", breed);
+        contentValues.put("Contact", con);
+
+        long result = FP.insert("request", null, contentValues);
+        if (result == -1) return false;
+        else return true;
+    }
+
+
     public Cursor getdata() {
 
         SQLiteDatabase FP = this.getWritableDatabase();
-        Cursor cursor = FP.rawQuery("Select * from dogs WHERE Type= 'Dog'",null);
+        Cursor cursor = FP.rawQuery("Select * from dogs WHERE Type= 'Dog'", null);
 
         return cursor;
     }
+
     public Cursor getcatdata() {
 
         SQLiteDatabase FP = this.getWritableDatabase();
-        Cursor cursor = FP.rawQuery("Select * from dogs WHERE Type= 'Cat'",null);
+        Cursor cursor = FP.rawQuery("Select * from dogs WHERE Type= 'Cat'", null);
 
         return cursor;
     }
+
     public Cursor getbirddata() {
 
         SQLiteDatabase FP = this.getWritableDatabase();
-        Cursor cursor = FP.rawQuery("Select * from dogs WHERE Type= 'Bird'",null);
+        Cursor cursor = FP.rawQuery("Select * from dogs WHERE Type= 'Bird'", null);
 
         return cursor;
     }
+
+    public Cursor getalldata() {
+
+        SQLiteDatabase FP = this.getWritableDatabase();
+        Cursor cursor = FP.rawQuery("Select * from dogs  ", null);
+
+        return cursor;
+    }
+    public Cursor searchData(String query) {
+        SQLiteDatabase FP = this.getWritableDatabase();
+        String[] columns = {"Breed", "Age", "Color"}; // Define the columns you want to search in
+        String selection = "Breed LIKE ? OR Age LIKE ? OR Color LIKE ?"; // Define your search criteria
+        String[] selectionArgs = {"%" + query + "%", "%" + query + "%", "%" + query + "%"}; // Arguments for your search criteria
+        Cursor cursor = FP.query("dogs", null, selection, selectionArgs, null, null, null);
+        return cursor;
+    }
+
 
 
 }

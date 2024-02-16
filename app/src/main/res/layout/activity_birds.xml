@@ -13,8 +13,37 @@
         android:text="BIRDS"
         android:textColor="@color/black"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="130sp"
-        android:textSize="40sp"/>
+        android:layout_marginTop="120sp"
+        android:textSize="40sp"
+      />
+    <SearchView
+        android:id="@+id/searchview"
+        android:layout_width="250dp"
+        android:layout_height="63dp"
+        android:layout_marginTop="170sp"
+        android:background="@drawable/rounded_corner"
+        android:queryHint="Search Here.."
+        android:iconifiedByDefault="false"/>
+    <TextView
+        android:id="@+id/not1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:textSize="26sp"
+        android:text=" "
+        android:textColor="@color/black"
+        android:layout_marginTop="270dp"/>
+
+    <Button
+        android:id="@+id/req"
+        android:layout_width="124dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="260sp"
+        android:layout_marginTop="170sp"
+        android:backgroundTint="#FFD5D5"
+        android:text="Request Breed"
+        android:textColor="@color/black"
+        android:textSize="18sp" />
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerview"
         android:layout_marginTop="250sp"

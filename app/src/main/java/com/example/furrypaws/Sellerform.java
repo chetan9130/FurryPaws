@@ -33,7 +33,7 @@ import java.io.IOException;
 public class Sellerform extends AppCompatActivity {
 
 public final int Gallery_Req = 1000;
-    EditText edit1, edit2, edit3;
+    EditText edit1, edit2, edit3,edit4,edit5,edit6;
     RadioGroup rbg1, rbg2, rbg3, rbg4, rbg5, rbg6;
     RadioButton type1, type2, type3, gender1, gender2, vc1, vc2, dw1, dw2, cr1, cr2, sell, adopt;
     Button btnp1,btnp2,upimg1;
@@ -56,6 +56,9 @@ public final int Gallery_Req = 1000;
         edit1 = findViewById(R.id.edit1);
         edit2 = findViewById(R.id.edit2);
         edit3 = findViewById(R.id.edit3);
+        edit4 = findViewById(R.id.edit4);
+        edit5 = findViewById(R.id.edit5);
+        edit6 = findViewById(R.id.edit6);
         btnp1 = findViewById(R.id.btnp1);
         btnp2 = findViewById(R.id.btnp2);
         rbg1 = findViewById(R.id.rbg1);
@@ -119,6 +122,9 @@ public final int Gallery_Req = 1000;
                 String breed = edit1.getText().toString();
                 String age = edit2.getText().toString();
                 String color = edit3.getText().toString();
+                String price = edit4.getText().toString();
+                String owner = edit5.getText().toString();
+                String mono = edit6.getText().toString();
                 String male = gender1.getText().toString();
                 String female = gender2.getText().toString();
                 String vacc1 = vc1.getText().toString();
@@ -131,7 +137,7 @@ public final int Gallery_Req = 1000;
                 String adopt1 = adopt.getText().toString();
 
 
-                Boolean insert = db.insertData(imageInByte,Type1 ,breed, age, color, male, vacc1, dew1, cer1,sell1);
+                Boolean insert = db.insertData(imageInByte,Type1 ,breed, age, color,price,owner,mono, male, vacc1, dew1, cer1,sell1);
                  if (insert) {
                 Toast.makeText(Sellerform.this, "Post Created", Toast.LENGTH_SHORT).show();
                 Intent intent = new Intent(Sellerform.this, SellerHome.class);

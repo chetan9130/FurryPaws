@@ -19,7 +19,8 @@ public class Login2 extends AppCompatActivity {
         bn1=findViewById(R.id.bn1);
         edit2=findViewById(R.id.edit2);
         edit3=findViewById(R.id.edit3);
-        db=new DBHelper(this);        bn1.setOnClickListener(new View.OnClickListener() {
+        db=new DBHelper(this);
+        bn1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 String username = edit2.getText().toString();
@@ -35,7 +36,7 @@ public class Login2 extends AppCompatActivity {
                     if(checkemailpass==true) {
                         Toast.makeText(Login2.this, "Login Sucessfully", Toast.LENGTH_SHORT).show();
                         Intent intent=new Intent(Login2.this, SellerHome.class);
-                        intent.putExtra("kusername",username);
+                        //intent.putExtra("kusername",username);
                         startActivity(intent);
                         finish();
 
