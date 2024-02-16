@@ -111,6 +111,13 @@ public class DBHelper extends SQLiteOpenHelper {
 
         return cursor;
     }
+    public Cursor getalldata() {
+
+        SQLiteDatabase FP = this.getWritableDatabase();
+        Cursor cursor = FP.rawQuery("Select * from dogs  ",null);
+
+        return cursor;
+    }
 
 
 }
