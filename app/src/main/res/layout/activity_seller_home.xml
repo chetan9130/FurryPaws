@@ -44,9 +44,10 @@
       android:layout_height="wrap_content"
       android:text="Trending"
       android:layout_marginTop="400sp"
-      android:layout_marginLeft="10dp"
+      android:layout_centerHorizontal="true"
       android:textSize="30dp"/>
   <ImageButton
+      android:id="@+id/trend"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:src="@drawable/pie"
@@ -57,10 +58,12 @@
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:text="Market Rate"
+      android:layout_centerHorizontal="true"
       android:layout_marginLeft="10dp"
       android:layout_marginTop="600sp"
       android:textSize="30dp"/>
   <ImageButton
+      android:id="@+id/market"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:src="@drawable/graph"
