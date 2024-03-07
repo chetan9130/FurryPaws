@@ -47,8 +47,24 @@
             android:layout_marginLeft="65sp"
             android:layout_marginTop="-21sp"
             android:textColor="@color/black"
+            android:id="@+id/noW"
+            android:textSize="16sp" />
+        <!-- Breed -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/black"
+            android:text="Contact:"
+            android:textSize="16sp" />
+        <TextView
+            android:layout_width="213dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="65sp"
+            android:layout_marginTop="-21sp"
+            android:textColor="@color/black"
             android:id="@+id/breedW"
             android:textSize="16sp" />
+
 
 
     </LinearLayout>

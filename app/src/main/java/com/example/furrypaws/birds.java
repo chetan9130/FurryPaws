@@ -132,7 +132,7 @@ public class birds extends AppCompatActivity {
             while (cursor.moveToNext()) {
                 byte[] imageData = cursor.getBlob(cursor.getColumnIndexOrThrow("Image"));
                 images.add(imageData); // Add image data to the list
-                images.add(cursor.getBlob(0));
+               // images.add(cursor.getBlob(0));
                 type1.add(cursor.getString(1));
                 breed.add(cursor.getString(2));
                 age.add(cursor.getString(3));

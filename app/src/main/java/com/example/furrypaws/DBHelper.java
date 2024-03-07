@@ -139,7 +139,22 @@ public class DBHelper extends SQLiteOpenHelper {
         Cursor cursor = FP.query("dogs", null, selection, selectionArgs, null, null, null);
         return cursor;
     }
-
-
-
+    public Cursor AvgPrice() {
+        SQLiteDatabase FP = this.getWritableDatabase();
+        String query = "SELECT Breed, AVG(CAST(Price AS REAL)) AS AvgPrice FROM dogs GROUP BY Breed";
+        return FP.rawQuery(query, null);
+    }
+    public boolean updatePost(String postId, String type, String breed, String age, String color, String price) {
+        SQLiteDatabase FP = this.getWritableDatabase();
+        ContentValues contentValues = new ContentValues();
+        contentValues.put("Type", type);
+        contentValues.put("Breed", breed);
+        contentValues.put("Age", age);
+        contentValues.put("Color", color);
+        contentValues.put("Price", price);
+        int result = FP.update("dogs", contentValues, "ID=?", new String[]{postId});
+        return result > 0;
+    }
 }
+
+

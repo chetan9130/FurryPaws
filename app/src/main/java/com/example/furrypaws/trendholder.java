@@ -6,12 +6,13 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 
 public class trendholder {
-    TextView type, breed;
+    TextView type, breed,no;
 
     public void trendholder(@NonNull View itemView) {
         // Assuming typeW and breedW are TextView IDs defined in the corresponding XML layout file
         type = itemView.findViewById(R.id.typeW);
         breed = itemView.findViewById(R.id.breedW);
+
 
         // Adding null checks for safety
         if (type == null) {

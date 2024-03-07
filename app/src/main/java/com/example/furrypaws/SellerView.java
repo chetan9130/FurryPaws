@@ -1,8 +1,11 @@
 package com.example.furrypaws;
 
 import android.database.Cursor;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.os.Bundle;
 import android.widget.SearchView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,11 +16,12 @@ import java.util.ArrayList;
 
 public class SellerView extends AppCompatActivity {
     RecyclerView recyclerView;
-    ArrayList<byte[]> images; // Store images as byte arrays
+    ArrayList<byte[]> images;
     ArrayList<String> type1, breed, age, color1, price, owner, mono, gender1, vac2, dew1, cer1, sell;
     DBHelper dbHelper;
     PetsAdapter adapter;
     SearchView searchView;
+  TextView not1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,27 +29,15 @@ public class SellerView extends AppCompatActivity {
         setContentView(R.layout.activity_seller_view);
         dbHelper = new DBHelper(this);
 
-        type1 = new ArrayList<>();
-        breed = new ArrayList<>();
-        age = new ArrayList<>();
-        color1 = new ArrayList<>();
-        price = new ArrayList<>();
-        owner = new ArrayList<>();
-        mono = new ArrayList<>();
-        gender1 = new ArrayList<>();
-        vac2 = new ArrayList<>();
-        dew1 = new ArrayList<>();
-        cer1 = new ArrayList<>();
-        sell = new ArrayList<>();
-        images = new ArrayList<>(); // Initialize the images list
+        // Initialize arrays
+        initializeArrays();
 
         recyclerView = findViewById(R.id.recyclerview);
-        adapter = new PetsAdapter(this, images, type1, breed, age, color1, price, owner, mono, gender1, vac2, dew1, cer1, sell); // Pass images list to the adapter
-        recyclerView.setAdapter(adapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        adapter = new PetsAdapter(this, images, type1, breed, age, color1, price, owner, mono, gender1, vac2, dew1, cer1, sell);
+        recyclerView.setAdapter(adapter);
+       not1=findViewById(R.id.not1);
         searchView = findViewById(R.id.searchview);
-
-        displaydata();
 
         // Set up search functionality
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
@@ -60,6 +52,25 @@ public class SellerView extends AppCompatActivity {
                 return true;
             }
         });
+
+        // Load data from the database
+        displayData();
+    }
+
+    private void initializeArrays() {
+        images = new ArrayList<>();
+        type1 = new ArrayList<>();
+        breed = new ArrayList<>();
+        age = new ArrayList<>();
+        color1 = new ArrayList<>();
+        price = new ArrayList<>();
+        owner = new ArrayList<>();
+        mono = new ArrayList<>();
+        gender1 = new ArrayList<>();
+        vac2 = new ArrayList<>();
+        dew1 = new ArrayList<>();
+        cer1 = new ArrayList<>();
+        sell = new ArrayList<>();
     }
 
     private void filterData(String query) {
@@ -95,7 +106,11 @@ public class SellerView extends AppCompatActivity {
                 filteredDew.add(dew1.get(i));
                 filteredCer.add(cer1.get(i));
                 filteredSell.add(sell.get(i));
+           }else{
+               not1.setText("Not Found");
+                Toast.makeText(this, "Not Found", Toast.LENGTH_SHORT).show();
             }
+
         }
 
         adapter = new PetsAdapter(this, filteredImages, filteredType, filteredBreed, filteredAge,
@@ -105,7 +120,7 @@ public class SellerView extends AppCompatActivity {
         adapter.notifyDataSetChanged();
     }
 
-    private void displaydata() {
+    private void displayData() {
         Cursor cursor = dbHelper.getalldata();
 
         if (cursor.getCount() == 0) {
@@ -113,8 +128,9 @@ public class SellerView extends AppCompatActivity {
         } else {
             while (cursor.moveToNext()) {
                 byte[] imageData = cursor.getBlob(cursor.getColumnIndexOrThrow("Image"));
-                images.add(imageData); // Add image data to the list
-                images.add(cursor.getBlob(0));
+               // Bitmap bitmap = BitmapFactory.decodeByteArray(imageData, 0, imageData.length);
+
+                images.add(imageData);
                 type1.add(cursor.getString(1));
                 breed.add(cursor.getString(2));
                 age.add(cursor.getString(3));
