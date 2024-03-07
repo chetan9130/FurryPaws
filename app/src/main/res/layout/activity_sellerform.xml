@@ -6,26 +6,36 @@
     android:layout_height="match_parent"
     tools:context=".Third"
     android:background="@drawable/paws4">
-    <Button
-        android:id="@+id/btnp2"
-        android:layout_width="78dp"
-        android:layout_height="76dp"
 
-        android:layout_marginLeft="330dp"
-        android:layout_marginTop="15dp"
-        android:backgroundTint="#FFD5D5"
-        android:text="X"
-
-        android:textColor="#000000"
-        android:textSize="30sp" />
 
     <ScrollView
         android:layout_width="wrap_content"
-        android:layout_height="853dp">
+        android:layout_height="853dp"
+        android:layout_marginTop="110sp">
 
         <RelativeLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Make Post"
+                android:textColor="@color/black"
+                android:layout_marginTop="50sp"
+                android:textSize="36sp"
+                android:layout_marginLeft="110sp"/>
+            <Button
+                android:id="@+id/btnp2"
+                android:layout_width="78dp"
+                android:layout_height="76dp"
+
+                android:layout_marginLeft="330dp"
+                android:layout_marginTop="15dp"
+                android:backgroundTint="#FFD5D5"
+                android:text="X"
+
+                android:textColor="#000000"
+                android:textSize="30sp" />
 
             <ImageView
                 android:id="@+id/img1"

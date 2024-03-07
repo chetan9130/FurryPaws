@@ -12,6 +12,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Trending"
+        android:textColor="@color/black"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="130sp"
         android:textSize="40sp"/>

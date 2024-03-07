@@ -1,16 +1,16 @@
 package com.example.furrypaws;
 
 import androidx.appcompat.app.AppCompatActivity;
-
 import android.database.Cursor;
 import android.os.Bundle;
-import android.widget.ArrayAdapter;
-import android.widget.ListView;
-
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
+import java.util.List;
 
 public class marketrate extends AppCompatActivity {
-    ListView lv1;
+    RecyclerView recyclerView;
+    MarketRateAdapter adapter;
     DBHelper dbHelper;
 
     @Override
@@ -18,27 +18,27 @@ public class marketrate extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_marketrate);
 
-        lv1 = findViewById(R.id.lv1);
+        recyclerView = findViewById(R.id.recyclerView);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
         dbHelper = new DBHelper(this);
 
         // Fetch average prices from the database
-        ArrayList<String> breedPrices = getAveragePrices();
+        List<String> breedPrices = getAveragePrices();
 
-        // Create an ArrayAdapter to bind the data to the ListView
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, breedPrices);
-
-        lv1.setAdapter(adapter);
+        // Set up RecyclerView adapter
+        adapter = new MarketRateAdapter(breedPrices);
+        recyclerView.setAdapter(adapter);
     }
 
-    private ArrayList<String> getAveragePrices() {
-        ArrayList<String> breedPrices = new ArrayList<>();
+    private List<String> getAveragePrices() {
+        List<String> breedPrices = new ArrayList<>();
         Cursor cursor = dbHelper.AvgPrice();
 
         if (cursor != null && cursor.moveToFirst()) {
             do {
                 String breed = cursor.getString(cursor.getColumnIndex("Breed"));
                 double avgPrice = cursor.getDouble(cursor.getColumnIndex("AvgPrice"));
-                breedPrices.add(breed + " - Rs." + avgPrice);
+                breedPrices.add(breed + " - " + avgPrice);
             } while (cursor.moveToNext());
             cursor.close();
         }

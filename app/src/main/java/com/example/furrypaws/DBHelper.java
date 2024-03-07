@@ -5,7 +5,11 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
-import android.widget.ImageView;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class DBHelper extends SQLiteOpenHelper {
     public static final String dbname = "Furrypaws.db";
@@ -144,7 +148,7 @@ public class DBHelper extends SQLiteOpenHelper {
         String query = "SELECT Breed, AVG(CAST(Price AS REAL)) AS AvgPrice FROM dogs GROUP BY Breed";
         return FP.rawQuery(query, null);
     }
-    public boolean updatePost(String postId, String type, String breed, String age, String color, String price) {
+    public boolean updatePost(String postId, String type, String breed, String age, String color, String price, String phoneNo) {
         SQLiteDatabase FP = this.getWritableDatabase();
         ContentValues contentValues = new ContentValues();
         contentValues.put("Type", type);
@@ -155,6 +159,18 @@ public class DBHelper extends SQLiteOpenHelper {
         int result = FP.update("dogs", contentValues, "ID=?", new String[]{postId});
         return result > 0;
     }
+    public Cursor getTrendingBreeds() {
+        SQLiteDatabase FP = this.getWritableDatabase();
+
+        String query = "SELECT Breed, COUNT(*) AS BreedCount FROM dogs GROUP BY Breed ORDER BY BreedCount DESC LIMIT 10";
+        return FP.rawQuery(query, null);
+    }
+
+
+
+
+
+
 }
 
 

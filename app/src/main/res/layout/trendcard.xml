@@ -9,32 +9,13 @@
     android:backgroundTint="#FFD5D5"
     android:gravity="center_horizontal">
 
-    <!-- Content inside the CardView -->
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Type -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Type: "
-            android:textColor="@color/black"
-            android:textSize="16sp" />
-
-        <TextView
-            android:layout_width="213dp"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="50sp"
-            android:layout_marginTop="-21sp"
-            android:textColor="@color/black"
-            android:id="@+id/typeW"
-            android:textSize="16sp" />
-
-
-        <!-- Breed -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -47,23 +28,9 @@
             android:layout_marginLeft="65sp"
             android:layout_marginTop="-21sp"
             android:textColor="@color/black"
-            android:id="@+id/noW"
-            android:textSize="16sp" />
-        <!-- Breed -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textColor="@color/black"
-            android:text="Contact:"
-            android:textSize="16sp" />
-        <TextView
-            android:layout_width="213dp"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="65sp"
-            android:layout_marginTop="-21sp"
-            android:textColor="@color/black"
             android:id="@+id/breedW"
             android:textSize="16sp" />
+        <!-- Breed -->
 
 
 
