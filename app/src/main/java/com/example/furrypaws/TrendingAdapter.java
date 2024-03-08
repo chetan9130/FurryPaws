@@ -9,10 +9,11 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 
 public class TrendingAdapter extends RecyclerView.Adapter<TrendingAdapter.ViewHolder> {
-    private List<String> type,trendingBreeds;
+    private List<String> type;
+    private List<String> trendingBreeds;
 
-    public TrendingAdapter(List<String> trendingBreeds) {
-        this.type=type;
+    public TrendingAdapter(List<String> type, List<String> trendingBreeds) {
+        this.type = type;
         this.trendingBreeds = trendingBreeds;
     }
 
@@ -26,7 +27,9 @@ public class TrendingAdapter extends RecyclerView.Adapter<TrendingAdapter.ViewHo
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         String breed = trendingBreeds.get(position);
+        String type1=type.get(position);
         holder.breedTextView.setText(breed);
+        holder.typeW.setText(type1);
     }
 
     @Override
@@ -36,9 +39,11 @@ public class TrendingAdapter extends RecyclerView.Adapter<TrendingAdapter.ViewHo
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
         TextView breedTextView;
+        TextView typeW;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
+            typeW=itemView.findViewById(R.id.typeW);
             breedTextView = itemView.findViewById(R.id.breedW);
         }
     }

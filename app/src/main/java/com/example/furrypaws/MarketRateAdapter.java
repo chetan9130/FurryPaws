@@ -25,8 +25,12 @@ public class MarketRateAdapter extends RecyclerView.Adapter<MarketRateAdapter.Vi
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         String[] parts = breedPrices.get(position).split(" - ");
-        holder.breedTextView.setText(parts[0]);
-        holder.priceTextView.setText("Rs." + parts[1]);
+        String type = parts[0];
+        String breed = parts[1];
+        String price = parts[2];
+        holder.typeTextView.setText(type);
+        holder.breedTextView.setText(breed);
+        holder.priceTextView.setText("Rs." + price);
     }
 
     @Override
@@ -35,10 +39,11 @@ public class MarketRateAdapter extends RecyclerView.Adapter<MarketRateAdapter.Vi
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
-        TextView breedTextView, priceTextView;
+        TextView typeTextView, breedTextView, priceTextView;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
+            typeTextView = itemView.findViewById(R.id.typeM);
             breedTextView = itemView.findViewById(R.id.breedM);
             priceTextView = itemView.findViewById(R.id.avgM);
         }

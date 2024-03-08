@@ -36,9 +36,10 @@ public class marketrate extends AppCompatActivity {
 
         if (cursor != null && cursor.moveToFirst()) {
             do {
+                String type = cursor.getString(cursor.getColumnIndex("Type"));
                 String breed = cursor.getString(cursor.getColumnIndex("Breed"));
                 double avgPrice = cursor.getDouble(cursor.getColumnIndex("AvgPrice"));
-                breedPrices.add(breed + " - " + avgPrice);
+                breedPrices.add(type + " - " + breed + " - " + avgPrice);
             } while (cursor.moveToNext());
             cursor.close();
         }

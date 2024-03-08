@@ -43,6 +43,7 @@
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:text="Trending"
+      android:textColor="@color/black"
       android:layout_marginTop="400sp"
       android:layout_centerHorizontal="true"
       android:textSize="30dp"/>
@@ -58,6 +59,7 @@
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:text="Market Rate"
+      android:textColor="@color/black"
       android:layout_centerHorizontal="true"
       android:layout_marginLeft="10dp"
       android:layout_marginTop="600sp"
@@ -78,5 +80,13 @@
       android:layout_marginTop="18sp"
       android:backgroundTint="#CC8356"
       android:src="@drawable/baseline_account_circle_24" />
-
+<Button
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="Show Request"
+    android:textSize="24sp"
+    android:textColor="@color/black"
+    android:backgroundTint="#FFD5D5"
+    android:id="@+id/sreq"
+    android:layout_marginTop="130sp"/>
 </RelativeLayout>

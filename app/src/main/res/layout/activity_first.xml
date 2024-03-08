@@ -10,12 +10,13 @@
         android:id="@+id/edit1"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-
+        android:textColor="@color/black"
         android:layout_marginTop="400dp"
         android:background="@drawable/rounded_corner"
         android:hint="Name"
         android:padding="18dp" />
     <EditText
+        android:textColor="@color/black"
         android:id="@+id/edit2"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -26,6 +27,7 @@
         android:padding="18dp" />
 
     <EditText
+        android:textColor="@color/black"
         android:id="@+id/edit3"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

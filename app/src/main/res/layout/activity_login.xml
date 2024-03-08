@@ -9,11 +9,13 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Buyer Login"
+        android:textColor="@color/black"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="280sp"
         android:textSize="36sp"/>
 
     <EditText
+        android:textColor="@color/black"
         android:id="@+id/edit2"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -25,6 +27,7 @@
         android:padding="18dp" />
 
     <EditText
+        android:textColor="@color/black"
         android:id="@+id/edit3"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

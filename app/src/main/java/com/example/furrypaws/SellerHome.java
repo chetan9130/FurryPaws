@@ -9,7 +9,7 @@ import android.widget.Button;
 import android.widget.ImageButton;
 
 public class SellerHome extends AppCompatActivity {
-    Button bn1,bn2,bn3;
+    Button bn1,bn2,bn3,sreq;
     ImageButton acc1,tr,mr;
 
     @Override
@@ -22,6 +22,7 @@ public class SellerHome extends AppCompatActivity {
         acc1=findViewById(R.id.acc1);
         tr=findViewById(R.id.trend);
         mr=findViewById(R.id.market);
+        sreq=findViewById(R.id.sreq);
         bn1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -69,7 +70,13 @@ tr.setOnClickListener(new View.OnClickListener() {
                 startActivity(i);
             }
         });
-
+sreq.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        Intent i=new Intent(SellerHome.this,RequestShow.class);
+        startActivity(i);
+    }
+});
 
     }
 }

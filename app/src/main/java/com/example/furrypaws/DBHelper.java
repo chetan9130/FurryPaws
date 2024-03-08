@@ -58,6 +58,10 @@ public class DBHelper extends SQLiteOpenHelper {
         if (cursor.getCount() > 0) return true;
         else return false;
     }
+    public Cursor getRequestData() {
+        SQLiteDatabase FP = this.getWritableDatabase();
+        return FP.rawQuery("SELECT * FROM request", null);
+    }
 
 
     public Boolean insertData(byte[] imageInByte, String type1, String breed, String age, String color, String price, String owner, String mono, String male, String vacc1, String dew1, String cer1, String sell1) {
@@ -145,9 +149,10 @@ public class DBHelper extends SQLiteOpenHelper {
     }
     public Cursor AvgPrice() {
         SQLiteDatabase FP = this.getWritableDatabase();
-        String query = "SELECT Breed, AVG(CAST(Price AS REAL)) AS AvgPrice FROM dogs GROUP BY Breed";
+        String query = "SELECT Type, Breed, AVG(CAST(Price AS REAL)) AS AvgPrice FROM dogs GROUP BY Type, Breed";
         return FP.rawQuery(query, null);
     }
+
     public boolean updatePost(String postId, String type, String breed, String age, String color, String price, String phoneNo) {
         SQLiteDatabase FP = this.getWritableDatabase();
         ContentValues contentValues = new ContentValues();
@@ -162,9 +167,10 @@ public class DBHelper extends SQLiteOpenHelper {
     public Cursor getTrendingBreeds() {
         SQLiteDatabase FP = this.getWritableDatabase();
 
-        String query = "SELECT Breed, COUNT(*) AS BreedCount FROM dogs GROUP BY Breed ORDER BY BreedCount DESC LIMIT 10";
+        String query = "SELECT Type, Breed, COUNT(*) AS BreedCount FROM dogs GROUP BY Type, Breed ORDER BY BreedCount DESC LIMIT 10";
         return FP.rawQuery(query, null);
     }
+
 
 
 

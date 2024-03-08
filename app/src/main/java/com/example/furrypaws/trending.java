@@ -27,16 +27,20 @@ public class trending extends AppCompatActivity {
 
         // Get trending breeds from DBHelper
         Cursor cursor = dbHelper.getTrendingBreeds();
+        List<String> type = new ArrayList<>(); // Add this line to initialize the type list
         List<String> trendingBreeds = new ArrayList<>();
         if (cursor.moveToFirst()) {
             do {
+                String type1 = cursor.getString(cursor.getColumnIndex("Type"));
                 String breed = cursor.getString(cursor.getColumnIndex("Breed"));
+                type.add(type1);
                 trendingBreeds.add(breed);
+                // Add this line to add the type to the list
             } while (cursor.moveToNext());
         }
 
         // Display trending breeds using RecyclerView
-        adapter = new TrendingAdapter(trendingBreeds);
+        adapter = new TrendingAdapter(type, trendingBreeds); // Pass both type and trendingBreeds lists
         recyclerView.setAdapter(adapter);
     }
 }

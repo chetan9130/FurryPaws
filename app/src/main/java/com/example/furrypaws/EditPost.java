@@ -2,6 +2,7 @@ package com.example.furrypaws;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -13,6 +14,7 @@ public class EditPost extends AppCompatActivity {
     Button btnUpdate;
     DBHelper dbHelper;
     String postId;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,7 +57,6 @@ public class EditPost extends AppCompatActivity {
                 boolean isUpdated = dbHelper.updatePost(type, breed, age, color, price, owner, phoneNo);
                 if (isUpdated) {
                     Toast.makeText(EditPost.this, "Post updated successfully", Toast.LENGTH_SHORT).show();
-                    // Redirect to the previous activity or wherever you want
                     finish();
                 } else {
                     Toast.makeText(EditPost.this, "Failed to update post", Toast.LENGTH_SHORT).show();
@@ -65,9 +66,6 @@ public class EditPost extends AppCompatActivity {
     }
 
     private void fetchPostDetails() {
-        // Fetch post details from the database based on postId
-        // You need to implement this method in your DBHelper class
-        // It should retrieve the post details corresponding to the given postId
-        // and populate the EditText fields with the retrieved details
+
     }
 }
