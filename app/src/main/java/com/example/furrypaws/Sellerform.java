@@ -32,7 +32,7 @@ import java.io.IOException;
 
 public class Sellerform extends AppCompatActivity {
 
-public final int Gallery_Req = 1000;
+public final int Gallery_Req = 10000;
     EditText edit1, edit2, edit3,edit4,edit5,edit6;
     RadioGroup rbg1, rbg2, rbg3, rbg4, rbg5, rbg6;
     RadioButton type1, type2, type3, gender1, gender2, vc1, vc2, dw1, dw2, cr1, cr2, sell, adopt;

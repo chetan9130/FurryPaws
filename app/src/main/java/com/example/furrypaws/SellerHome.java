@@ -9,8 +9,8 @@ import android.widget.Button;
 import android.widget.ImageButton;
 
 public class SellerHome extends AppCompatActivity {
-    Button bn1,bn2,bn3,sreq;
-    ImageButton acc1,tr,mr;
+    Button bn1,bn2,bn3,sreq,tr,mr;
+    ImageButton acc1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,13 +38,13 @@ public class SellerHome extends AppCompatActivity {
 
             }
         });
-        bn3.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent i=new Intent(SellerHome.this,EditPost.class);
-                startActivity(i);
-            }
-        });
+//        bn3.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//                Intent i=new Intent(SellerHome.this,UpdatePost.class);
+//                startActivity(i);
+//            }
+//        });
         acc1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

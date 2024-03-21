@@ -1,17 +1,12 @@
 package com.example.furrypaws;
 
 import android.database.Cursor;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.os.Bundle;
-import android.widget.SearchView;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
 import java.util.ArrayList;
 
 public class SellerView extends AppCompatActivity {
@@ -19,46 +14,16 @@ public class SellerView extends AppCompatActivity {
     ArrayList<byte[]> images;
     ArrayList<String> type1, breed, age, color1, price, owner, mono, gender1, vac2, dew1, cer1, sell;
     DBHelper dbHelper;
-    PetsAdapter adapter;
-    SearchView searchView;
-  TextView not1;
+    SellerAdapter adapter;
+    TextView not1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_seller_view);
+
         dbHelper = new DBHelper(this);
 
-        // Initialize arrays
-        initializeArrays();
-
-        recyclerView = findViewById(R.id.recyclerview);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new PetsAdapter(this, images, type1, breed, age, color1, price, owner, mono, gender1, vac2, dew1, cer1, sell);
-        recyclerView.setAdapter(adapter);
-       not1=findViewById(R.id.not1);
-        searchView = findViewById(R.id.searchview);
-
-        // Set up search functionality
-        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
-            @Override
-            public boolean onQueryTextSubmit(String query) {
-                return false;
-            }
-
-            @Override
-            public boolean onQueryTextChange(String newText) {
-                filterData(newText);
-                return true;
-            }
-        });
-
-        // Load data from the database
-        displayData();
-    }
-
-    private void initializeArrays() {
-        images = new ArrayList<>();
         type1 = new ArrayList<>();
         breed = new ArrayList<>();
         age = new ArrayList<>();
@@ -71,53 +36,21 @@ public class SellerView extends AppCompatActivity {
         dew1 = new ArrayList<>();
         cer1 = new ArrayList<>();
         sell = new ArrayList<>();
-    }
+        images = new ArrayList<>();
 
-    private void filterData(String query) {
-        ArrayList<byte[]> filteredImages = new ArrayList<>();
-        ArrayList<String> filteredType = new ArrayList<>();
-        ArrayList<String> filteredBreed = new ArrayList<>();
-        ArrayList<String> filteredAge = new ArrayList<>();
-        ArrayList<String> filteredColor = new ArrayList<>();
-        ArrayList<String> filteredPrice = new ArrayList<>();
-        ArrayList<String> filteredOwner = new ArrayList<>();
-        ArrayList<String> filteredMono = new ArrayList<>();
-        ArrayList<String> filteredGender = new ArrayList<>();
-        ArrayList<String> filteredVac = new ArrayList<>();
-        ArrayList<String> filteredDew = new ArrayList<>();
-        ArrayList<String> filteredCer = new ArrayList<>();
-        ArrayList<String> filteredSell = new ArrayList<>();
-
-        for (int i = 0; i < type1.size(); i++) {
-            if (type1.get(i).toLowerCase().contains(query.toLowerCase()) ||
-                    breed.get(i).toLowerCase().contains(query.toLowerCase()) ||
-                    age.get(i).toLowerCase().contains(query.toLowerCase()) ||
-                    color1.get(i).toLowerCase().contains(query.toLowerCase())) {
-                filteredImages.add(images.get(i));
-                filteredType.add(type1.get(i));
-                filteredBreed.add(breed.get(i));
-                filteredAge.add(age.get(i));
-                filteredColor.add(color1.get(i));
-                filteredPrice.add(price.get(i));
-                filteredOwner.add(owner.get(i));
-                filteredMono.add(mono.get(i));
-                filteredGender.add(gender1.get(i));
-                filteredVac.add(vac2.get(i));
-                filteredDew.add(dew1.get(i));
-                filteredCer.add(cer1.get(i));
-                filteredSell.add(sell.get(i));
-           }else{
-               not1.setText("Not Found");
-                Toast.makeText(this, "Not Found", Toast.LENGTH_SHORT).show();
-            }
-
-        }
-
-        adapter = new PetsAdapter(this, filteredImages, filteredType, filteredBreed, filteredAge,
-                filteredColor, filteredPrice, filteredOwner, filteredMono, filteredGender,
-                filteredVac, filteredDew, filteredCer, filteredSell);
+        recyclerView = findViewById(R.id.recyclerview);
+        adapter = new SellerAdapter(this, images, type1, breed, age, color1, price, owner, mono, gender1, vac2, dew1, cer1, sell);
         recyclerView.setAdapter(adapter);
-        adapter.notifyDataSetChanged();
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        adapter.setOnDeleteButtonClickListener(new SellerAdapter.OnDeleteButtonClickListener() {
+            @Override
+            public void onDeleteButtonClick(int position) {
+                deletePost(position);
+            }
+        });
+        not1 = findViewById(R.id.not1);
+
+        displayData();
     }
 
     private void displayData() {
@@ -128,23 +61,53 @@ public class SellerView extends AppCompatActivity {
         } else {
             while (cursor.moveToNext()) {
                 byte[] imageData = cursor.getBlob(cursor.getColumnIndexOrThrow("Image"));
-               // Bitmap bitmap = BitmapFactory.decodeByteArray(imageData, 0, imageData.length);
-
                 images.add(imageData);
-                type1.add(cursor.getString(1));
-                breed.add(cursor.getString(2));
-                age.add(cursor.getString(3));
-                color1.add(cursor.getString(4));
-                price.add(cursor.getString(5));
-                owner.add(cursor.getString(6));
-                mono.add(cursor.getString(7));
-                gender1.add(cursor.getString(8));
-                vac2.add(cursor.getString(9));
-                dew1.add(cursor.getString(10));
-                cer1.add(cursor.getString(11));
-                sell.add(cursor.getString(12));
+
+                type1.add(cursor.getString(2));
+                breed.add(cursor.getString(3));
+                age.add(cursor.getString(4));
+                color1.add(cursor.getString(5));
+                price.add(cursor.getString(6));
+                owner.add(cursor.getString(7));
+                mono.add(cursor.getString(8));
+                gender1.add(cursor.getString(9));
+                vac2.add(cursor.getString(10));
+                dew1.add(cursor.getString(11));
+                cer1.add(cursor.getString(12));
+                sell.add(cursor.getString(13));
             }
             adapter.notifyDataSetChanged();
         }
     }
+
+
+    private void deletePost(int position) {
+        DBHelper dbHelper = new DBHelper(this);
+        boolean deleted = dbHelper.deletePost(position);
+
+        if (deleted) {
+            // Remove the item from the ArrayLists used in the adapter
+            images.remove(position);
+            type1.remove(position);
+            breed.remove(position);
+            age.remove(position);
+            color1.remove(position);
+            price.remove(position);
+            owner.remove(position);
+            mono.remove(position);
+            gender1.remove(position);
+            vac2.remove(position);
+            dew1.remove(position);
+            cer1.remove(position);
+            sell.remove(position);
+
+            // Notify the adapter that an item has been removed
+            adapter.notifyItemRemoved(position);
+
+            Toast.makeText(this, "Post deleted", Toast.LENGTH_SHORT).show();
+        } else {
+            Toast.makeText(this, "Failed to delete post", Toast.LENGTH_SHORT).show();
+        }
+    }
+
 }

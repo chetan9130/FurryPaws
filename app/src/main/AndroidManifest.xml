@@ -19,6 +19,15 @@
         android:theme="@style/Theme.FurryPaws"
         tools:targetApi="31">
         <activity
+            android:name=".UpdatePost"
+            android:exported="false" />
+        <activity
+            android:name=".EditPage"
+            android:exported="false" />
+        <activity
+            android:name=".GuestView"
+            android:exported="false" />
+        <activity
             android:name=".RequestShow"
             android:exported="false" />
         <activity

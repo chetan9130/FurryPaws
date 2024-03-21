@@ -70,7 +70,7 @@ public class First extends AppCompatActivity {
         b2.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent=new Intent(First.this, Third.class);
+                Intent intent=new Intent(First.this, GuestView.class);
                 startActivity(intent);
                 finish();
             }

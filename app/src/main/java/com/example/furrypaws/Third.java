@@ -10,8 +10,8 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 
 public class Third extends AppCompatActivity {
-    ImageButton imageButton,imageButton2,imageButton3,bn1,bn2,acc1;
-    Button vets;
+    ImageButton imageButton,imageButton2,imageButton3,acc1;
+    Button vets,bn1,bn2;
     //TextView tv1;
     DBHelper dbHelper;
 
@@ -84,6 +84,8 @@ public class Third extends AppCompatActivity {
             public void onClick(View v) {
 
                 Intent i=new Intent(Third.this, Account.class);
+                String username = getIntent().getStringExtra("KEY_USERNAME");
+                i.putExtra("KEY_USERNAME", username);
                 startActivity(i);
                 //String str=getIntent().getStringExtra("username");
 

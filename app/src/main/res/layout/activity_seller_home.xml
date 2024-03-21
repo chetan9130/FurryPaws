@@ -42,36 +42,31 @@
   <TextView
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
-      android:text="Trending"
-      android:textColor="@color/black"
-      android:layout_marginTop="400sp"
+      android:text="----------------------------------------------------------------------------------------------------------"
       android:layout_centerHorizontal="true"
-      android:textSize="30dp"/>
-  <ImageButton
+      android:layout_marginTop="360dp"/>
+
+  <Button
       android:id="@+id/trend"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
-      android:src="@drawable/pie"
+      android:text="Trending"
+      android:textColor="@color/black"
+      android:textSize="24dp"
       android:layout_centerHorizontal="true"
-      android:layout_marginTop="445dp"
-      android:backgroundTint="#fff"/>
-  <TextView
+      android:layout_marginTop="400sp"
+      android:backgroundTint="#FFD5D5"/>
+
+  <Button
+      android:id="@+id/market"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:text="Market Rate"
       android:textColor="@color/black"
       android:layout_centerHorizontal="true"
-      android:layout_marginLeft="10dp"
-      android:layout_marginTop="600sp"
-      android:textSize="30dp"/>
-  <ImageButton
-      android:id="@+id/market"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:src="@drawable/graph"
-      android:layout_centerHorizontal="true"
-      android:layout_marginTop="660sp"
-      android:backgroundTint="#fff"/>
+      android:backgroundTint="#FFD5D5"
+      android:layout_marginTop="460dp"
+      android:textSize="24dp"/>
   <ImageButton
       android:id="@+id/acc1"
       android:layout_width="wrap_content"
@@ -89,4 +84,12 @@
     android:backgroundTint="#FFD5D5"
     android:id="@+id/sreq"
     android:layout_marginTop="130sp"/>
+  <TextView
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="About Us"
+      android:textSize="24dp"
+      android:textColor="@color/black"
+      android:layout_centerHorizontal="true"
+      android:layout_marginTop="550dp"/>
 </RelativeLayout>

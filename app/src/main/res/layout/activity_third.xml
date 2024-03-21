@@ -80,51 +80,41 @@
         android:textSize="29sp"/>
 
 
-    <TextView
-        android:id="@+id/tv1"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignBottom="@+id/textView"
-        android:layout_centerHorizontal="true"
-        android:textColor="#000"
 
-        android:layout_marginBottom="-41dp"
-        android:text="Trending"
-        android:textSize="20dp" />
 
-    <ImageButton
+    <Button
         android:id="@+id/bn1"
         android:layout_width="wrap_content"
 
         android:layout_height="wrap_content"
-        android:src="@drawable/pie"
-        android:layout_below="@+id/tv1"
-        android:layout_marginTop="50sp"
-        android:layout_centerHorizontal="true"
-        android:backgroundTint="#fff"/>
-
-
-    <TextView
-        android:id="@+id/tv2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignBottom="@+id/textView"
-        android:layout_centerHorizontal="true"
-        android:layout_marginBottom="-229dp"
+        android:text="Trending"
         android:textColor="#000"
-
-        android:text="Market Rate"
-        android:textSize="20dp"
-        />
-    <ImageButton
-        android:id="@+id/bn2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:src="@drawable/graph"
-        android:layout_below="@+id/tv2"
-        android:layout_marginTop="230sp"
+       android:textSize="28dp"
+        android:layout_marginTop="450dp"
         android:layout_centerHorizontal="true"
-        android:backgroundTint="#fff"/>
+        android:backgroundTint="#FFD5D5"/>
+    <Button
+    android:id="@+id/bn2"
+    android:layout_width="wrap_content"
+
+    android:layout_height="wrap_content"
+    android:text="Market Rate"
+    android:textColor="#000"
+    android:textSize="28dp"
+    android:layout_marginTop="520dp"
+    android:layout_centerHorizontal="true"
+    android:backgroundTint="#FFD5D5"/>
+
+
+<TextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="About Us"
+    android:textSize="28dp"
+    android:textColor="@color/black"
+    android:layout_marginTop="590dp"
+    android:layout_centerHorizontal="true"/>
+
 
     <ImageButton
         android:id="@+id/acc1"

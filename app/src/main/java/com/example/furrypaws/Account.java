@@ -26,13 +26,13 @@ public class Account extends AppCompatActivity {
         logout=findViewById(R.id.logout);
 
         email=findViewById(R.id.email);
-       //Intent intent=getIntent();
-        String e = getIntent().getStringExtra("kusername");
-
-
-
-           // String name = e.getString("kusername");
-            email.setText(e);
+        Intent intent = getIntent();
+        if (intent != null) {
+            String e = intent.getStringExtra("KEY_USERNAME");
+            if (e != null) {
+                email.setText(e);
+            }
+        }
 
        bn1.setOnClickListener(new View.OnClickListener() {
            @Override

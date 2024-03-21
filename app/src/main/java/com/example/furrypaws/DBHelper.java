@@ -7,12 +7,10 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 public class DBHelper extends SQLiteOpenHelper {
     public static final String dbname = "Furrypaws.db";
+    private static DBHelper instance;
 
     public DBHelper(Context context) {
         super(context, "FurryPaws.db", null, 1);
@@ -21,8 +19,9 @@ public class DBHelper extends SQLiteOpenHelper {
     @Override
     public void onCreate(SQLiteDatabase FP) {
         FP.execSQL("create Table user(Username TEXT primary key,Email TEXT,Password TEXT)");
-        FP.execSQL("create Table dogs(Image BYTE,Type TEXT ,Breed TEXT,Age TEXT,Color TEXT,Price TEXT,Owner TEXT,PhoneNo TEXT,Gender TEXT,Vaccination TEXT,Deworming TEXT,Certificate TEXT,List TEXT)");
-        FP.execSQL("create Table request(Type TEXT primary key,Breed TEXT,Contact TEXT)");
+        FP.execSQL("create Table dogs(Id INTEGER PRIMARY KEY AUTOINCREMENT, Image BYTE,Type TEXT ,Breed TEXT,Age TEXT,Color TEXT,Price TEXT,Owner TEXT,PhoneNo TEXT,Gender TEXT,Vaccination TEXT,Deworming TEXT,Certificate TEXT,List TEXT)");
+        FP.execSQL("create Table request(Id INTEGER PRIMARY KEY AUTOINCREMENT, Type TEXT, Breed TEXT, Contact TEXT)");
+
     }
 
     @Override
@@ -95,17 +94,28 @@ public class DBHelper extends SQLiteOpenHelper {
             return true;
         }
     }
-    public boolean insertrData(String type, String breed, String con) {
+    public static synchronized DBHelper getInstance(Context context) {
+        if (instance == null) {
+            instance = new DBHelper(context.getApplicationContext());
+        }
+        return instance;
+    }
+
+    public boolean insertrData(String type1, String breed1, String con) {
         SQLiteDatabase FP = this.getWritableDatabase();
         ContentValues contentValues = new ContentValues();
-        contentValues.put("Type", type);
-        contentValues.put("Breed", breed);
+        contentValues.put("Type", type1);
+        contentValues.put("Breed", breed1);
         contentValues.put("Contact", con);
 
         long result = FP.insert("request", null, contentValues);
-        if (result == -1) return false;
-        else return true;
+        if (result == -1) {
+            return false;
+        } else {
+            return true;
+        } // If result is -1, insertion failed; otherwise, it succeeded.
     }
+
 
 
     public Cursor getdata() {
@@ -123,6 +133,8 @@ public class DBHelper extends SQLiteOpenHelper {
 
         return cursor;
     }
+
+
 
     public Cursor getbirddata() {
 
@@ -153,7 +165,7 @@ public class DBHelper extends SQLiteOpenHelper {
         return FP.rawQuery(query, null);
     }
 
-    public boolean updatePost(String postId, String type, String breed, String age, String color, String price, String phoneNo) {
+    public boolean updatePost(String position, String type, String breed, String age, String color, String price, String phoneNo, String newContact) {
         SQLiteDatabase FP = this.getWritableDatabase();
         ContentValues contentValues = new ContentValues();
         contentValues.put("Type", type);
@@ -161,7 +173,7 @@ public class DBHelper extends SQLiteOpenHelper {
         contentValues.put("Age", age);
         contentValues.put("Color", color);
         contentValues.put("Price", price);
-        int result = FP.update("dogs", contentValues, "ID=?", new String[]{postId});
+        int result = FP.update("dogs", contentValues, "Id=?", new String[]{position});
         return result > 0;
     }
     public Cursor getTrendingBreeds() {
@@ -170,13 +182,20 @@ public class DBHelper extends SQLiteOpenHelper {
         String query = "SELECT Type, Breed, COUNT(*) AS BreedCount FROM dogs GROUP BY Type, Breed ORDER BY BreedCount DESC LIMIT 10";
         return FP.rawQuery(query, null);
     }
+    public Cursor getguestdata() {
 
+        SQLiteDatabase FP = this.getWritableDatabase();
+        Cursor cursor = FP.rawQuery("Select *  from dogs", null);
 
+        return cursor;
+    }
 
-
-
+    public boolean deletePost(int position) {
+        SQLiteDatabase FP = this.getWritableDatabase();
+        int idToDelete = position + 1; // Assuming position is 0-based and ID starts from 1
+        int result = FP.delete("dogs", "Id=?", new String[]{String.valueOf(idToDelete)});
+        return result > 0;
+    }
 
 
 }
-
-
