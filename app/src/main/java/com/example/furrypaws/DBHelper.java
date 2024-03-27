@@ -7,6 +7,7 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class DBHelper extends SQLiteOpenHelper {
     public static final String dbname = "Furrypaws.db";
@@ -190,11 +191,23 @@ public class DBHelper extends SQLiteOpenHelper {
         return cursor;
     }
 
-    public boolean deletePost(int position) {
+    public boolean deletePosts(List<Integer> positions) {
         SQLiteDatabase FP = this.getWritableDatabase();
-        int idToDelete = position + 1; // Assuming position is 0-based and ID starts from 1
-        int result = FP.delete("dogs", "Id=?", new String[]{String.valueOf(idToDelete)});
-        return result > 0;
+        int rowsDeleted = 0;
+        FP.beginTransaction();
+        try {
+            for (Integer position : positions) {
+                int idToDelete = position + 1; // Assuming position is 0-based and ID starts from 1
+                int result = FP.delete("dogs", "Id=?", new String[]{String.valueOf(idToDelete)});
+                if (result > 0) {
+                    rowsDeleted++;
+                }
+            }
+            FP.setTransactionSuccessful();
+        } finally {
+            FP.endTransaction();
+        }
+        return rowsDeleted == positions.size();
     }
 
 

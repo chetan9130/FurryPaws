@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/paws4"
+    tools:context=".ExpertAdvice">
+
+    <ScrollView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="110dp">
+
+        <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        app:cardElevation="12dp"
+        app:cardCornerRadius="16sp"
+        android:layout_margin="16sp"
+        android:backgroundTint="#FFD5D5">
+
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/black"
+                android:text=" Expert Advice for first time pet parents :\n1. Be Sure about your decision.\n2. Do your Research.\n3. Visit FurryPaws Application.\n4. Make a Market Analysis.\n\nWhich type of Pet to Buy :\n\n1. For Dogs there are 3 types of sizes :\n   * Small Breed\n   * Medium Breed\n   * Large Breed\n\n2. When purchasing dog, purchase dog according to the space you have available for it, large home owners can have large breed dogs, while those who live in small flat apartment may have small or medium breeds.\n\n3. For cats always check nature of cat, be sure to purchase a loving and friendly cat, as cats can be an aggressive animal.\n\n4. For Birds, Always go for small birds as they are well suited for cages to keep in home.\n\n5. If possible go for Adoption Option."
+                android:textSize="24sp"/>
+        </androidx.cardview.widget.CardView>
+    </ScrollView>
+</LinearLayout>

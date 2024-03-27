@@ -31,7 +31,7 @@ public class GuestView extends AppCompatActivity {
         setContentView(R.layout.activity_guest_view);
 
         dbHelper = new DBHelper(this);
-        req=findViewById(R.id.req);
+        req = findViewById(R.id.req);
 
         type = new ArrayList<>();
         breed = new ArrayList<>();
@@ -45,13 +45,13 @@ public class GuestView extends AppCompatActivity {
         recyclerView.setAdapter(adapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         searchView = findViewById(R.id.searchview);
-        not1=findViewById(R.id.not1);
+        not1 = findViewById(R.id.not1);
 
         displaydata();
         req.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent i=new Intent(GuestView.this,First.class);
+                Intent i = new Intent(GuestView.this, First.class);
                 startActivity(i);
             }
         });
@@ -70,25 +70,48 @@ public class GuestView extends AppCompatActivity {
     }
 
     private void filterData(String query) {
-        // Filtering logic remains the same
-    }
+        ArrayList<byte[]> filteredImages = new ArrayList<>();
+        ArrayList<String> filteredType = new ArrayList<>();
+        ArrayList<String> filteredBreed = new ArrayList<>();
+        ArrayList<String> filteredAge = new ArrayList<>();
+        ArrayList<String> filteredColor = new ArrayList<>();
+        ArrayList<String> filteredPrice = new ArrayList<>();
 
-    private void displaydata() {
-        Cursor cursor = dbHelper.getguestdata();
 
-        if (cursor.getCount() == 0) {
-            Toast.makeText(this, "No Data to show", Toast.LENGTH_SHORT).show();
-        } else {
-            while (cursor.moveToNext()) {
-                byte[] imageData = cursor.getBlob(cursor.getColumnIndexOrThrow("Image"));
-                images.add(imageData);
-                type.add(cursor.getString(1));
-                breed.add(cursor.getString(2));
-                age.add(cursor.getString(3));
-                color.add(cursor.getString(4));
-                price.add(cursor.getString(5));
+        for (int i = 0; i < type.size(); i++) {
+            if (type.get(i).toLowerCase().contains(query.toLowerCase()) ||
+                    breed.get(i).toLowerCase().contains(query.toLowerCase()) ||
+                    age.get(i).toLowerCase().contains(query.toLowerCase()) ||
+                    color.get(i).toLowerCase().contains(query.toLowerCase())) {
+                filteredImages.add(images.get(i));
+                filteredType.add(type.get(i));
+                filteredBreed.add(breed.get(i));
+                filteredAge.add(age.get(i));
+                filteredColor.add(color.get(i));
+                filteredPrice.add(price.get(i));
+
+            }else{
+                Toast.makeText(this, "Not Found", Toast.LENGTH_SHORT).show();
             }
-            adapter.notifyDataSetChanged();
         }
     }
-}
+
+        private void displaydata() {
+            Cursor cursor = dbHelper.getguestdata();
+
+            if (cursor.getCount() == 0) {
+                Toast.makeText(this, "No Data to show", Toast.LENGTH_SHORT).show();
+            } else {
+                while (cursor.moveToNext()) {
+                    byte[] imageData = cursor.getBlob(cursor.getColumnIndexOrThrow("Image"));
+                    images.add(imageData);
+                    type.add(cursor.getString(2));
+                    breed.add(cursor.getString(3));
+                    age.add(cursor.getString(4));
+                    color.add(cursor.getString(5));
+                    price.add(cursor.getString(6));
+                }
+                adapter.notifyDataSetChanged();
+            }
+        }
+    }

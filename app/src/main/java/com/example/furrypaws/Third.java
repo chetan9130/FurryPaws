@@ -11,7 +11,7 @@ import android.widget.TextView;
 
 public class Third extends AppCompatActivity {
     ImageButton imageButton,imageButton2,imageButton3,acc1;
-    Button vets,bn1,bn2;
+    Button vets,bn1,bn2,bn3;
     //TextView tv1;
     DBHelper dbHelper;
 
@@ -25,6 +25,7 @@ public class Third extends AppCompatActivity {
         //imageButton4=findViewById(R.id.imageButton4);
         bn1=findViewById(R.id.bn1);
         bn2=findViewById(R.id.bn2);
+        bn3=findViewById(R.id.bn3);
         vets=findViewById(R.id.vets);
         acc1=findViewById(R.id.acc1);
         dbHelper=new DBHelper(this);
@@ -79,6 +80,14 @@ public class Third extends AppCompatActivity {
                 startActivity(i);
             }
         });
+        bn3.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i=new Intent(Third.this, ExpertAdvice.class);
+                startActivity(i);
+            }
+        });
+
         acc1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

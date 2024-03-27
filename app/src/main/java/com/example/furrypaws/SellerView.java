@@ -2,12 +2,14 @@ package com.example.furrypaws;
 
 import android.database.Cursor;
 import android.os.Bundle;
+import android.widget.SearchView;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
+import java.util.List;
 
 public class SellerView extends AppCompatActivity {
     RecyclerView recyclerView;
@@ -16,7 +18,7 @@ public class SellerView extends AppCompatActivity {
     DBHelper dbHelper;
     SellerAdapter adapter;
     TextView not1;
-
+SearchView searchView;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -37,8 +39,60 @@ public class SellerView extends AppCompatActivity {
         cer1 = new ArrayList<>();
         sell = new ArrayList<>();
         images = new ArrayList<>();
+        searchView=findViewById(R.id.searchview);
 
         recyclerView = findViewById(R.id.recyclerview);
+        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+                return false;
+            }
+
+            @Override
+            public boolean onQueryTextChange(String newText) {
+                filterData(newText);
+                return true;
+            }
+        });
+    }
+
+    private void filterData(String query) {
+        ArrayList<byte[]> filteredImages = new ArrayList<>();
+        ArrayList<String> filteredType = new ArrayList<>();
+        ArrayList<String> filteredBreed = new ArrayList<>();
+        ArrayList<String> filteredAge = new ArrayList<>();
+        ArrayList<String> filteredColor = new ArrayList<>();
+        ArrayList<String> filteredPrice = new ArrayList<>();
+        ArrayList<String> filteredOwner = new ArrayList<>();
+        ArrayList<String> filteredMono = new ArrayList<>();
+        ArrayList<String> filteredGender = new ArrayList<>();
+        ArrayList<String> filteredVac = new ArrayList<>();
+        ArrayList<String> filteredDew = new ArrayList<>();
+        ArrayList<String> filteredCer = new ArrayList<>();
+        ArrayList<String> filteredSell = new ArrayList<>();
+
+        for (int i = 0; i < type1.size(); i++) {
+            if (type1.get(i).toLowerCase().contains(query.toLowerCase()) ||
+                    breed.get(i).toLowerCase().contains(query.toLowerCase()) ||
+                    age.get(i).toLowerCase().contains(query.toLowerCase()) ||
+                    color1.get(i).toLowerCase().contains(query.toLowerCase())) {
+                filteredImages.add(images.get(i));
+                filteredType.add(type1.get(i));
+                filteredBreed.add(breed.get(i));
+                filteredAge.add(age.get(i));
+                filteredColor.add(color1.get(i));
+                filteredPrice.add(price.get(i));
+                filteredOwner.add(owner.get(i));
+                filteredMono.add(mono.get(i));
+                filteredGender.add(gender1.get(i));
+                filteredVac.add(vac2.get(i));
+                filteredDew.add(dew1.get(i));
+                filteredCer.add(cer1.get(i));
+                filteredSell.add(sell.get(i));
+            }else {
+                Toast.makeText(this, "Not Found", Toast.LENGTH_SHORT).show();
+            }
+        }
         adapter = new SellerAdapter(this, images, type1, breed, age, color1, price, owner, mono, gender1, vac2, dew1, cer1, sell);
         recyclerView.setAdapter(adapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -80,10 +134,10 @@ public class SellerView extends AppCompatActivity {
         }
     }
 
-
     private void deletePost(int position) {
-        DBHelper dbHelper = new DBHelper(this);
-        boolean deleted = dbHelper.deletePost(position);
+        List<Integer> positions = new ArrayList<>();
+        positions.add(position);
+        boolean deleted = dbHelper.deletePosts(positions);
 
         if (deleted) {
             // Remove the item from the ArrayLists used in the adapter
@@ -109,5 +163,4 @@ public class SellerView extends AppCompatActivity {
             Toast.makeText(this, "Failed to delete post", Toast.LENGTH_SHORT).show();
         }
     }
-
 }

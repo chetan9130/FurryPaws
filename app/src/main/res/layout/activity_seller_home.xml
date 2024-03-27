@@ -6,39 +6,29 @@
     android:layout_height="match_parent"
     tools:context=".SellerHome"
     android:background="@drawable/paws4">
+
   <Button
       android:id="@+id/bn1"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="New Post"
+      android:layout_width="wrap_content"
+      android:layout_height="83dp"
       android:layout_centerHorizontal="true"
       android:layout_marginTop="200sp"
       android:backgroundTint="#FFD5D5"
+      android:text="New Post"
       android:textColor="@color/black"
-      android:textSize="20sp"
-      />
-    <Button
-        android:id="@+id/bn2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="View Post"
-        android:layout_centerHorizontal="true"
-        android:layout_below="@id/bn1"
-        android:backgroundTint="#FFD5D5"
-        android:textColor="@color/black"
-        android:textSize="20sp"
-        />
-    <Button
-        android:id="@+id/bn3"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Edit Post"
-        android:layout_centerHorizontal="true"
-        android:layout_below="@id/bn2"
-        android:backgroundTint="#FFD5D5"
-        android:textColor="@color/black"
-        android:textSize="20sp"
-        />
+      android:textSize="20sp" />
+
+  <Button
+      android:id="@+id/bn2"
+      android:layout_width="wrap_content"
+      android:layout_height="80dp"
+      android:layout_below="@id/bn1"
+      android:layout_centerHorizontal="true"
+      android:backgroundTint="#FFD5D5"
+      android:text="View Post"
+      android:textColor="@color/black"
+      android:textSize="20sp" />
+
   <TextView
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
@@ -48,7 +38,7 @@
 
   <Button
       android:id="@+id/trend"
-      android:layout_width="wrap_content"
+      android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:text="Trending"
       android:textColor="@color/black"
@@ -59,7 +49,7 @@
 
   <Button
       android:id="@+id/market"
-      android:layout_width="wrap_content"
+      android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:text="Market Rate"
       android:textColor="@color/black"
@@ -84,6 +74,15 @@
     android:backgroundTint="#FFD5D5"
     android:id="@+id/sreq"
     android:layout_marginTop="130sp"/>
+  <Button
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:text="Expert Advice"
+      android:textSize="24sp"
+      android:textColor="@color/black"
+      android:backgroundTint="#FFD5D5"
+      android:id="@+id/exp"
+      android:layout_marginTop="520sp"/>
   <TextView
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
@@ -91,5 +90,5 @@
       android:textSize="24dp"
       android:textColor="@color/black"
       android:layout_centerHorizontal="true"
-      android:layout_marginTop="550dp"/>
+      android:layout_marginTop="580dp"/>
 </RelativeLayout>

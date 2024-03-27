@@ -3,23 +3,21 @@ package com.example.furrypaws;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
 import android.content.Intent;
 import android.database.Cursor;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
+import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.SearchView;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import java.util.ArrayList;
 
-public class dog extends AppCompatActivity {
+public class dog extends AppCompatActivity implements PetsAdapter.OnContactClickListener {
     RecyclerView recyclerView;
-    ArrayList<byte[]> images; // Store images as byte arrays
+    ArrayList<byte[]> images;
     ArrayList<String> type1, breed, age, color1, price, owner, mono, gender1, vac2, dew1, cer1, sell;
     DBHelper dbHelper;
     PetsAdapter adapter;
@@ -47,10 +45,10 @@ public class dog extends AppCompatActivity {
         dew1 = new ArrayList<>();
         cer1 = new ArrayList<>();
         sell = new ArrayList<>();
-        images = new ArrayList<>(); // Initialize the images list
+        images = new ArrayList<>();
 
         recyclerView = findViewById(R.id.recyclerview);
-        adapter = new PetsAdapter(this, images,type1, breed, age, color1, price, owner, mono, gender1, vac2, dew1, cer1, sell); // Pass images list to the adapter
+        adapter = new PetsAdapter(this, images,type1, breed, age, color1, price, owner, mono, gender1, vac2, dew1, cer1, sell);
         recyclerView.setAdapter(adapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         searchView = findViewById(R.id.searchview);
@@ -77,6 +75,7 @@ public class dog extends AppCompatActivity {
             }
         });
     }
+
     private void filterData(String query) {
         ArrayList<byte[]> filteredImages = new ArrayList<>();
         ArrayList<String> filteredType = new ArrayList<>();
@@ -111,8 +110,7 @@ public class dog extends AppCompatActivity {
                 filteredCer.add(cer1.get(i));
                 filteredSell.add(sell.get(i));
             }else {
-                not1.setText("\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tNot Found\nYou Can Request Your Breed");
-                Toast.makeText(this, "No Data Found", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Not Found", Toast.LENGTH_SHORT).show();
             }
         }
 
@@ -120,6 +118,7 @@ public class dog extends AppCompatActivity {
                 filteredColor, filteredPrice, filteredOwner, filteredMono, filteredGender,
                 filteredVac, filteredDew, filteredCer, filteredSell);
         recyclerView.setAdapter(adapter);
+        adapter.setOnContactClickListener(this);
         adapter.notifyDataSetChanged();
     }
 
@@ -129,24 +128,37 @@ public class dog extends AppCompatActivity {
         if (cursor.getCount() == 0) {
             Toast.makeText(this, "No Data to show", Toast.LENGTH_SHORT).show();
         } else {
-            while (cursor.moveToNext()) {
-                byte[] imageData = cursor.getBlob(cursor.getColumnIndexOrThrow("Image"));
-                images.add(imageData); // Add image data to the list
-               // images.add(cursor.getBlob(0));
-                type1.add(cursor.getString(1));
-                breed.add(cursor.getString(2));
-                age.add(cursor.getString(3));
-                color1.add(cursor.getString(4));
-                price.add(cursor.getString(5));
-                owner.add(cursor.getString(6));
-                mono.add(cursor.getString(7));
-                gender1.add(cursor.getString(8));
-                vac2.add(cursor.getString(9));
-                dew1.add(cursor.getString(10));
-                cer1.add(cursor.getString(11));
-                sell.add(cursor.getString(12));
+            try {
+                while (cursor.moveToNext()) {
+                    byte[] imageData = cursor.getBlob(cursor.getColumnIndexOrThrow("Image"));
+                    images.add(imageData);
+                    type1.add(cursor.getString(2));
+                    breed.add(cursor.getString(3));
+                    age.add(cursor.getString(4));
+                    color1.add(cursor.getString(5));
+                    price.add(cursor.getString(6));
+                    owner.add(cursor.getString(7));
+                    mono.add(cursor.getString(8));
+                    gender1.add(cursor.getString(9));
+                    vac2.add(cursor.getString(10));
+                    dew1.add(cursor.getString(11));
+                    cer1.add(cursor.getString(12));
+                    sell.add(cursor.getString(13));
+                }
+            } finally {
+                cursor.close(); // Close the cursor to release its resources
             }
-            adapter.notifyDataSetChanged();
         }
+
     }
+
+    @Override
+    public void onContactClick(String phoneNumber, String extraData) {
+        Intent intent = new Intent(Intent.ACTION_DIAL);
+        intent.setData(Uri.parse("tel:" + phoneNumber));
+        intent.putExtra("PhoneKey", extraData); // Put your extra data here
+        startActivity(intent);
+    }
+
+
 }

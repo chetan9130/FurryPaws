@@ -8,10 +8,10 @@
     android:layout_margin="16sp"
     android:backgroundTint="#FFD5D5">
 
-    <!-- Content inside the CardView -->
+
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:orientation="vertical"
         android:padding="16dp">
 
@@ -31,12 +31,12 @@
             android:textSize="16sp" />
 
         <TextView
+            android:id="@+id/typeA"
             android:layout_width="213dp"
             android:layout_height="wrap_content"
             android:layout_marginLeft="50sp"
             android:layout_marginTop="-21sp"
             android:textColor="@color/black"
-            android:id="@+id/typeA"
             android:textSize="16sp" />
 
 
@@ -44,172 +44,196 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/black"
-
             android:text="Breed:"
+
+            android:textColor="@color/black"
             android:textSize="16sp" />
+
         <TextView
+            android:id="@+id/breedA"
             android:layout_width="213dp"
             android:layout_height="wrap_content"
-            android:textColor="@color/black"
             android:layout_marginLeft="50sp"
             android:layout_marginTop="-21sp"
-            android:id="@+id/breedA"
+            android:textColor="@color/black"
             android:textSize="16sp" />
 
         <!-- Age -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/black"
             android:text="Age: "
+            android:textColor="@color/black"
             android:textSize="16sp" />
+
         <TextView
+            android:id="@+id/ageA"
             android:layout_width="213dp"
             android:layout_height="wrap_content"
             android:layout_marginLeft="50sp"
-            android:textColor="@color/black"
             android:layout_marginTop="-21sp"
-            android:id="@+id/ageA"
+            android:textColor="@color/black"
             android:textSize="16sp" />
 
         <!-- Color -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/black"
             android:text="Color: "
+            android:textColor="@color/black"
             android:textSize="16sp" />
+
         <TextView
+            android:id="@+id/colorA"
             android:layout_width="213dp"
             android:layout_height="wrap_content"
-            android:textColor="@color/black"
             android:layout_marginLeft="50sp"
             android:layout_marginTop="-21sp"
-            android:id="@+id/colorA"
+            android:textColor="@color/black"
             android:textSize="16sp" />
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textColor="@color/black"
-                android:text="Price: "
-                android:textSize="16sp" />
-            <TextView
-                android:layout_width="213dp"
-                android:layout_height="wrap_content"
-                android:textColor="@color/black"
-                android:layout_marginLeft="50sp"
-                android:layout_marginTop="-21sp"
-                android:id="@+id/priceA"
-                android:textSize="16sp" />
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textColor="@color/black"
-                android:text="Owner: "
-                android:textSize="16sp" />
-            <TextView
-                android:layout_width="213dp"
-                android:layout_height="wrap_content"
-                android:textColor="@color/black"
-                android:layout_marginLeft="50sp"
-                android:layout_marginTop="-21sp"
-                android:id="@+id/ownerA"
-                android:textSize="16sp" />
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textColor="@color/black"
-                android:text="Contact: "
-                android:textSize="16sp" />
-            <TextView
-                android:layout_width="213dp"
-                android:layout_height="wrap_content"
-                android:textColor="@color/black"
-                android:layout_marginLeft="70sp"
-                android:layout_marginTop="-21sp"
-                android:id="@+id/monoA"
-                android:textSize="16sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Price:Rs. "
+            android:textColor="@color/black"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/priceA"
+            android:layout_width="213dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="70sp"
+            android:layout_marginTop="-21sp"
+            android:textColor="@color/black"
+            android:textSize="16sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Owner: "
+            android:textColor="@color/black"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/ownerA"
+            android:layout_width="213dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="50sp"
+            android:layout_marginTop="-21sp"
+            android:textColor="@color/black"
+            android:textSize="16sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Contact: "
+            android:textColor="@color/black"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/monoA"
+            android:layout_width="213dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="70sp"
+            android:layout_marginTop="-21sp"
+            android:textColor="@color/black"
+            android:textSize="16sp" />
 
         <!-- Gender -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/black"
             android:text="Gender: "
+            android:textColor="@color/black"
             android:textSize="16sp" />
+
         <TextView
+            android:id="@+id/genderA"
             android:layout_width="213dp"
             android:layout_height="wrap_content"
-            android:textColor="@color/black"
             android:layout_marginLeft="59sp"
             android:layout_marginTop="-21sp"
-            android:id="@+id/genderA"
+            android:textColor="@color/black"
             android:textSize="16sp" />
 
         <!-- Vaccination -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/black"
             android:text="Vaccination: "
+            android:textColor="@color/black"
             android:textSize="16sp" />
+
         <TextView
+            android:id="@+id/vacciA"
             android:layout_width="213dp"
             android:layout_height="wrap_content"
             android:layout_marginLeft="90sp"
-            android:textColor="@color/black"
             android:layout_marginTop="-21sp"
-            android:id="@+id/vacciA"
+            android:textColor="@color/black"
             android:textSize="16sp" />
 
         <!-- Deworming -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/black"
             android:text="Deworming: "
+            android:textColor="@color/black"
             android:textSize="16sp" />
+
         <TextView
+            android:id="@+id/dewA"
             android:layout_width="213dp"
             android:layout_height="wrap_content"
-            android:textColor="@color/black"
             android:layout_marginLeft="90sp"
             android:layout_marginTop="-21sp"
-            android:id="@+id/dewA"
+            android:textColor="@color/black"
             android:textSize="16sp" />
 
         <!-- Certificate -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/black"
             android:text="Certificate (KCI): "
+            android:textColor="@color/black"
             android:textSize="16sp" />
+
         <TextView
+            android:id="@+id/cerA"
             android:layout_width="213dp"
             android:layout_height="wrap_content"
             android:layout_marginLeft="120sp"
-            android:textColor="@color/black"
             android:layout_marginTop="-21sp"
-            android:id="@+id/cerA"
+            android:textColor="@color/black"
             android:textSize="16sp" />
 
         <!-- Listfor -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/black"
             android:text="List for: "
+            android:textColor="@color/black"
             android:textSize="16sp" />
+
         <TextView
+            android:id="@+id/listA"
             android:layout_width="213dp"
             android:layout_height="wrap_content"
             android:layout_marginLeft="60sp"
-            android:textColor="@color/black"
             android:layout_marginTop="-21sp"
-            android:id="@+id/listA"
+            android:textColor="@color/black"
             android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/conbtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:backgroundTint="#53C7E0"
+            android:text="Contact"
+            android:textColor="@color/black"
+            android:textSize="18sp" />
 
     </LinearLayout>
 </androidx.cardview.widget.CardView>

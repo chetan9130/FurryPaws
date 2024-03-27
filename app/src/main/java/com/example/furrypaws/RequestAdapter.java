@@ -32,9 +32,9 @@ public class RequestAdapter extends RecyclerView.Adapter<RequestAdapter.ViewHold
         String contact = parts[2].substring(parts[2].indexOf(": ") + 2);
 
         // Set text to TextViews
-        holder.typeTextView.setText("Type: " + type);
-        holder.breedTextView.setText("Breed: " + breed);
-        holder.contactTextView.setText("Contact: " + contact);
+        holder.typeTextView.setText(" " + type);
+        holder.breedTextView.setText("  " + breed);
+        holder.contactTextView.setText(" " + contact);
     }
 
     @Override

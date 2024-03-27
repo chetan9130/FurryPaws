@@ -21,7 +21,7 @@
                 android:layout_height="wrap_content"
                 android:text="Make Post"
                 android:textColor="@color/black"
-                android:layout_marginTop="50sp"
+                android:layout_marginTop="20sp"
                 android:textSize="36sp"
                 android:layout_marginLeft="110sp"/>
             <Button
@@ -42,14 +42,14 @@
                 android:layout_width="140dp"
                 android:layout_height="88dp"
                 android:layout_marginLeft="15sp"
-                android:layout_marginTop="110sp"
+                android:layout_marginTop="70sp"
                 android:background="@drawable/rounded_corner" />
 
             <RadioGroup
                 android:id="@+id/rbg1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="130sp"
+                android:layout_marginLeft="140sp"
                 android:layout_marginTop="140sp"
                 android:orientation="horizontal">
 
@@ -131,6 +131,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="450dp"
+                android:inputType="number"
                 android:background="@drawable/rounded_corner"
                 android:hint="Price"
 
@@ -157,6 +158,7 @@
                 android:layout_marginTop="610dp"
                 android:background="@drawable/rounded_corner"
                 android:hint="Phone No"
+                android:inputType="phone"
 
                 android:padding="18dp"
 
@@ -353,12 +355,12 @@
                 android:id="@+id/upimg1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_centerHorizontal="true"
-                android:layout_marginTop="900dp"
+                android:layout_marginTop="160dp"
                 android:backgroundTint="#FFD5D5"
                 android:text="Upload Image"
                 android:textColor="#000000"
-                android:textSize="24sp" />
+                android:layout_marginLeft="10sp"
+                android:textSize="18sp" />
 
 
             <Button

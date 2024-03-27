@@ -1,3 +1,26 @@
 <resources>
     <string name="app_name">FurryPaws</string>
+    <string name="Expert_Advice">Expert Advice :-
+
+Expert Advice for first time pet parents :
+	1.Be Sure about your decision.
+	2.Do your Research.
+	3.Visit FurryPaws Application.
+	4.Make a Market Anaylsis.
+
+Which type of Pet to Buy :
+
+	1.For Dogs there are 3 types of sizes :-
+		* Small  Breed
+		* Medium Breed
+		* Large  Breed
+
+	2.When purchasing dog, purchase dog according to the space you have available for it, large home owners can have large breed dogs,
+          while those who live in small flat apartment may have small or medium breeds.
+
+	3.For cats always check nature of cat, be sure to purchase a loving and freindly cat, as cats can be a aggressive animal.
+
+	4.For Birds , Always go for small birds as they are well suited for cages to keep in home.
+
+	5.If possible go for Adoption Option.</string>
 </resources>

@@ -104,16 +104,20 @@
     android:layout_marginTop="520dp"
     android:layout_centerHorizontal="true"
     android:backgroundTint="#FFD5D5"/>
+    <Button
+        android:id="@+id/bn3"
+        android:layout_width="wrap_content"
+
+        android:layout_height="wrap_content"
+        android:text="Expert Advice"
+        android:textColor="#000"
+        android:textSize="28dp"
+        android:layout_marginTop="590dp"
+        android:layout_centerHorizontal="true"
+        android:backgroundTint="#FFD5D5"/>
 
 
-<TextView
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:text="About Us"
-    android:textSize="28dp"
-    android:textColor="@color/black"
-    android:layout_marginTop="590dp"
-    android:layout_centerHorizontal="true"/>
+
 
 
     <ImageButton
@@ -124,6 +128,14 @@
         android:layout_marginTop="18sp"
         android:backgroundTint="#CC8356"
         android:src="@drawable/baseline_account_circle_24" />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="About Us"
+        android:textSize="28dp"
+        android:textColor="@color/black"
+        android:layout_marginTop="660dp"
+        android:layout_centerHorizontal="true"/>
 
 
 </RelativeLayout>
