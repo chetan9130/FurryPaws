@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#fff"
     android:padding="16dp">
 
     <TextView
@@ -10,6 +11,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Price:"
+        android:textColor="@color/black"
         android:textSize="16sp"
         android:layout_marginTop="16dp"/>
 
@@ -19,6 +21,7 @@
         android:layout_height="wrap_content"
         android:layout_below="@id/textPrice"
         android:hint="Enter price"
+        android:textColor="@color/black"
         android:inputType="numberDecimal"
         android:layout_marginTop="8dp"/>
 
@@ -27,6 +30,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Phone Number:"
+        android:textColor="@color/black"
         android:textSize="16sp"
         android:layout_below="@id/editPrice"
         android:layout_marginTop="16dp"/>
@@ -37,6 +41,7 @@
         android:layout_height="wrap_content"
         android:layout_below="@id/textMono"
         android:hint="Enter phone number"
+        android:textColor="@color/black"
         android:inputType="phone"
         android:layout_marginTop="8dp"/>
 
@@ -45,6 +50,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Vaccination:"
+        android:textColor="@color/black"
         android:textSize="16sp"
         android:layout_below="@id/editMono"
         android:layout_marginTop="16dp"/>
@@ -55,6 +61,7 @@
         android:layout_height="wrap_content"
         android:layout_below="@id/textVaccination"
         android:hint="Enter vaccination status"
+        android:textColor="@color/black"
         android:inputType="text"
         android:layout_marginTop="8dp"/>
 
@@ -63,6 +70,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Deworming:"
+        android:textColor="@color/black"
         android:textSize="16sp"
         android:layout_below="@id/editVaccination"
         android:layout_marginTop="16dp"/>
@@ -73,6 +81,7 @@
         android:layout_height="wrap_content"
         android:layout_below="@id/textDeworming"
         android:hint="Enter deworming status"
+        android:textColor="@color/black"
         android:inputType="text"
         android:layout_marginTop="8dp"/>
 
@@ -81,6 +90,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Certificate:"
+        android:textColor="@color/black"
         android:textSize="16sp"
         android:layout_below="@id/editDeworming"
         android:layout_marginTop="16dp"/>
@@ -91,6 +101,7 @@
         android:layout_height="wrap_content"
         android:layout_below="@id/textCertificate"
         android:hint="Enter certificate status"
+        android:textColor="@color/black"
         android:inputType="text"
         android:layout_marginTop="8dp"/>
 
@@ -99,6 +110,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="List:"
+        android:textColor="@color/black"
         android:textSize="16sp"
         android:layout_below="@id/editCertificate"
         android:layout_marginTop="16dp"/>
@@ -109,6 +121,7 @@
         android:layout_height="wrap_content"
         android:layout_below="@id/textList"
         android:hint="Enter list status"
+        android:textColor="@color/black"
         android:inputType="text"
         android:layout_marginTop="8dp"/>
 
@@ -117,6 +130,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Update"
+        android:textSize="20dp"
+        android:textColor="@color/black"
+        android:backgroundTint="#53C7E0"
         android:layout_below="@id/editList"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="16dp"
@@ -126,6 +142,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Cancel"
+        android:textSize="20dp"
+        android:textColor="@color/black"
+        android:backgroundTint="#53C7E0"
         android:layout_below="@id/buttonUpdate"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="16dp"

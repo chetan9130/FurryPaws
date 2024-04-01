@@ -169,6 +169,7 @@ public class DBHelper extends SQLiteOpenHelper {
     }
 
     public boolean updatePost(int id, String price, String mono, String vacc1, String dew1, String cer1, String sell1) {
+
         SQLiteDatabase FP = this.getWritableDatabase();
         ContentValues contentValues = new ContentValues();
         contentValues.put("Price", price);
@@ -183,7 +184,7 @@ public class DBHelper extends SQLiteOpenHelper {
             Log.d("UpdatePost", "Rows affected: " + rowsAffected);
             return rowsAffected > 0;
         } catch (Exception e) {
-            Log.e("UpdatePost", "Error updating post: " + e.getMessage());
+            Log.d("UpdatePost", "Error updating post: " + e.getMessage());
             return false;
         } finally {
             FP.close(); // Close the database connection
@@ -211,24 +212,12 @@ public class DBHelper extends SQLiteOpenHelper {
         return cursor;
     }
 
-    public boolean deletePosts(List<Integer> positions) {
+    public boolean deletePost(int id) {
         SQLiteDatabase FP = this.getWritableDatabase();
-        int rowsDeleted = 0;
-        FP.beginTransaction();
-        try {
-            for (Integer position : positions) {
-                int idToDelete = position + 1; // Assuming position is 0-based and ID starts from 1
-                int result = FP.delete("dogs", "Id=?", new String[]{String.valueOf(idToDelete)});
-                if (result > 0) {
-                    rowsDeleted++;
-                }
-            }
-            FP.setTransactionSuccessful();
-        } finally {
-            FP.endTransaction();
-        }
-        return rowsDeleted == positions.size();
+        int result = FP.delete("dogs", "Id=?", new String[]{String.valueOf(id)});
+        return result > 0;
     }
+
 
 
 }

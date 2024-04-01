@@ -2,6 +2,7 @@ package com.example.furrypaws;
 
 import android.app.AlertDialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -84,7 +85,12 @@ public class SellerAdapter extends RecyclerView.Adapter<SellerAdapter.NewViewHol
                 openEditDialog(position);
             }
         });
-
+        holder.delButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                openDeleteDialog(position);
+            }
+        });
     }
 
     @Override
@@ -99,7 +105,7 @@ public class SellerAdapter extends RecyclerView.Adapter<SellerAdapter.NewViewHol
     public static class NewViewHolder extends RecyclerView.ViewHolder {
         TextView type1, breed, age, color1, price, owner, mono, gender1, vac2, dew1, cer1, sell;
         ImageView imageView;
-        Button editButton;
+        Button editButton,delButton;
 
         public NewViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -117,6 +123,7 @@ public class SellerAdapter extends RecyclerView.Adapter<SellerAdapter.NewViewHol
             sell = itemView.findViewById(R.id.listA);
             imageView = itemView.findViewById(R.id.imgA);
             editButton = itemView.findViewById(R.id.editButton);
+            delButton = itemView.findViewById(R.id.delButton);
         }
     }
 
@@ -155,6 +162,8 @@ public class SellerAdapter extends RecyclerView.Adapter<SellerAdapter.NewViewHol
         updateButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                Log.d("SellerAdapter", "Update button clicked");
+
                 boolean isUpdated = dbHelper.updatePost(position + 1,
                         priceEditText.getText().toString(),
                         monoEditText.getText().toString(),
@@ -165,18 +174,13 @@ public class SellerAdapter extends RecyclerView.Adapter<SellerAdapter.NewViewHol
 
                 if (isUpdated) {
                     Toast.makeText(context, "Pet details updated successfully", Toast.LENGTH_SHORT).show();
-
-                    // Update the data in the lists
                     price.set(position, priceEditText.getText().toString());
                     mono.set(position, monoEditText.getText().toString());
                     vac2.set(position, vaccEditText.getText().toString());
                     dew1.set(position, dewEditText.getText().toString());
                     cer1.set(position, cerEditText.getText().toString());
                     sell.set(position, sellEditText.getText().toString());
-
-                    // Notify adapter of the data change
                     notifyDataSetChanged();
-
                     dialog.dismiss();
                 } else {
                     Toast.makeText(context, "Failed to update pet details", Toast.LENGTH_SHORT).show();
@@ -191,5 +195,42 @@ public class SellerAdapter extends RecyclerView.Adapter<SellerAdapter.NewViewHol
                 dialog.dismiss();
             }
         });
+    }
+    private void openDeleteDialog(int position) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(context);
+        builder.setTitle("Confirm Deletion");
+        builder.setMessage("Are you sure you want to delete this pet?");
+        builder.setPositiveButton("Delete", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                boolean isDeleted = dbHelper.deletePost(position + 1);
+                if (isDeleted) {
+                    Toast.makeText(context, "Pet deleted successfully", Toast.LENGTH_SHORT).show();
+                    // Remove the item from all lists
+                    type1.remove(position);
+                    breed.remove(position);
+                    age.remove(position);
+                    color1.remove(position);
+                    price.remove(position);
+                    owner.remove(position);
+                    mono.remove(position);
+                    gender1.remove(position);
+                    vac2.remove(position);
+                    dew1.remove(position);
+                    cer1.remove(position);
+                    sell.remove(position);
+                    // Remove the corresponding image
+                    if (images != null && position < images.size()) {
+                        images.remove(position);
+                    }
+                    notifyDataSetChanged();
+                } else {
+                    Toast.makeText(context, "Failed to delete pet", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+        builder.setNegativeButton("Cancel", null);
+        AlertDialog dialog = builder.create();
+        dialog.show();
     }
 }
