@@ -5,8 +5,8 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+import android.util.Log;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class DBHelper extends SQLiteOpenHelper {
@@ -58,6 +58,7 @@ public class DBHelper extends SQLiteOpenHelper {
         if (cursor.getCount() > 0) return true;
         else return false;
     }
+
     public Cursor getRequestData() {
         SQLiteDatabase FP = this.getWritableDatabase();
         return FP.rawQuery("SELECT * FROM request", null);
@@ -95,6 +96,7 @@ public class DBHelper extends SQLiteOpenHelper {
             return true;
         }
     }
+
     public static synchronized DBHelper getInstance(Context context) {
         if (instance == null) {
             instance = new DBHelper(context.getApplicationContext());
@@ -118,7 +120,6 @@ public class DBHelper extends SQLiteOpenHelper {
     }
 
 
-
     public Cursor getdata() {
 
         SQLiteDatabase FP = this.getWritableDatabase();
@@ -136,7 +137,6 @@ public class DBHelper extends SQLiteOpenHelper {
     }
 
 
-
     public Cursor getbirddata() {
 
         SQLiteDatabase FP = this.getWritableDatabase();
@@ -152,6 +152,7 @@ public class DBHelper extends SQLiteOpenHelper {
 
         return cursor;
     }
+
     public Cursor searchData(String query) {
         SQLiteDatabase FP = this.getWritableDatabase();
         String[] columns = {"Breed", "Age", "Color"}; // Define the columns you want to search in
@@ -160,23 +161,42 @@ public class DBHelper extends SQLiteOpenHelper {
         Cursor cursor = FP.query("dogs", null, selection, selectionArgs, null, null, null);
         return cursor;
     }
+
     public Cursor AvgPrice() {
         SQLiteDatabase FP = this.getWritableDatabase();
         String query = "SELECT Type, Breed, AVG(CAST(Price AS REAL)) AS AvgPrice FROM dogs GROUP BY Type, Breed";
         return FP.rawQuery(query, null);
     }
 
-    public boolean updatePost(String position, String type, String breed, String age, String color, String price, String phoneNo, String newContact) {
+    public boolean updatePost(int id, String price, String mono, String vacc1, String dew1, String cer1, String sell1) {
         SQLiteDatabase FP = this.getWritableDatabase();
         ContentValues contentValues = new ContentValues();
-        contentValues.put("Type", type);
-        contentValues.put("Breed", breed);
-        contentValues.put("Age", age);
-        contentValues.put("Color", color);
         contentValues.put("Price", price);
-        int result = FP.update("dogs", contentValues, "Id=?", new String[]{position});
-        return result > 0;
+        contentValues.put("PhoneNo", mono);
+        contentValues.put("Vaccination", vacc1);
+        contentValues.put("Deworming", dew1);
+        contentValues.put("Certificate", cer1);
+        contentValues.put("List", sell1);
+
+        try {
+            int rowsAffected = FP.update("dogs", contentValues, "Id=?", new String[]{String.valueOf(id)});
+            Log.d("UpdatePost", "Rows affected: " + rowsAffected);
+            return rowsAffected > 0;
+        } catch (Exception e) {
+            Log.e("UpdatePost", "Error updating post: " + e.getMessage());
+            return false;
+        } finally {
+            FP.close(); // Close the database connection
+        }
     }
+
+
+
+
+
+
+
+
     public Cursor getTrendingBreeds() {
         SQLiteDatabase FP = this.getWritableDatabase();
 

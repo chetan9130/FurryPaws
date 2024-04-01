@@ -1,35 +1,32 @@
 package com.example.furrypaws;
 
+import android.app.AlertDialog;
 import android.content.Context;
+import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-import com.example.furrypaws.R;
-import java.util.ArrayList;
-import java.util.List;
 
-public class SellerAdapter extends RecyclerView.Adapter<SellerAdapter.ViewHolder> {
+import java.util.ArrayList;
+
+public class SellerAdapter extends RecyclerView.Adapter<SellerAdapter.NewViewHolder> {
     private Context context;
     private ArrayList<byte[]> images;
     private ArrayList<String> type1, breed, age, color1, price, owner, mono, gender1, vac2, dew1, cer1, sell;
-    private OnDeleteButtonClickListener deleteButtonClickListener;
+    private DBHelper dbHelper;
 
-    public interface OnDeleteButtonClickListener {
-        void onDeleteButtonClick(int position);
-    }
-
-    public void setOnDeleteButtonClickListener(OnDeleteButtonClickListener listener) {
-        deleteButtonClickListener = listener;
-    }
-
-    public SellerAdapter(Context context, ArrayList<byte[]> images, ArrayList<String> type1, ArrayList<String> breed, ArrayList<String> age, ArrayList<String> color1, ArrayList<String> price, ArrayList<String> owner, ArrayList<String> mono, ArrayList<String> gender1, ArrayList<String> vac2, ArrayList<String> dew1, ArrayList<String> cer1, ArrayList<String> sell) {
+    public SellerAdapter(Context context, ArrayList<byte[]> images, ArrayList<String> type1, ArrayList<String> breed, ArrayList<String> age, ArrayList<String> color1, ArrayList<String> price, ArrayList<String> owner, ArrayList<String> mono, ArrayList<String> gender1, ArrayList<String> vac2, ArrayList<String> dew1, ArrayList<String> cer1, ArrayList<String> sell, DBHelper dbHelper) {
         this.context = context;
         this.images = images;
         this.type1 = type1;
@@ -44,24 +41,25 @@ public class SellerAdapter extends RecyclerView.Adapter<SellerAdapter.ViewHolder
         this.dew1 = dew1;
         this.cer1 = cer1;
         this.sell = sell;
+        this.dbHelper = dbHelper;
     }
 
     @NonNull
     @Override
-    public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(context).inflate(R.layout.sellerdata, parent, false);
-        return new ViewHolder(view);
+    public NewViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View v = LayoutInflater.from(context).inflate(R.layout.sellerdata, parent, false);
+        return new NewViewHolder(v);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+    public void onBindViewHolder(@NonNull NewViewHolder holder, int position) {
         holder.type1.setText(type1.get(position));
         holder.breed.setText(breed.get(position));
         holder.age.setText(age.get(position));
         holder.color1.setText(color1.get(position));
         holder.price.setText(price.get(position));
         holder.owner.setText(owner.get(position));
-        holder.mono.setText(mono.get(position)); // Set phone number
+        holder.mono.setText(mono.get(position));
         holder.gender1.setText(gender1.get(position));
         holder.vac2.setText(vac2.get(position));
         holder.dew1.setText(dew1.get(position));
@@ -80,27 +78,30 @@ public class SellerAdapter extends RecyclerView.Adapter<SellerAdapter.ViewHolder
             holder.imageView.setImageResource(R.drawable.ic_launcher_background);
         }
 
-        holder.deleteButton.setOnClickListener(new View.OnClickListener() {
+        holder.editButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (deleteButtonClickListener != null) {
-                    deleteButtonClickListener.onDeleteButtonClick(position);
-                }
+                openEditDialog(position);
             }
         });
+
     }
 
     @Override
     public int getItemCount() {
-        return type1.size(); // Assuming all lists have the same size
+        return type1.size();
     }
 
-    public static class ViewHolder extends RecyclerView.ViewHolder {
-        ImageView imageView;
-        TextView type1, breed, age, color1, price, owner, mono, gender1, vac2, dew1, cer1, sell;
-        Button deleteButton;
+    public interface OnEditClickListener {
+        void onEditClick(int position);
+    }
 
-        public ViewHolder(@NonNull View itemView) {
+    public static class NewViewHolder extends RecyclerView.ViewHolder {
+        TextView type1, breed, age, color1, price, owner, mono, gender1, vac2, dew1, cer1, sell;
+        ImageView imageView;
+        Button editButton;
+
+        public NewViewHolder(@NonNull View itemView) {
             super(itemView);
             type1 = itemView.findViewById(R.id.typeA);
             breed = itemView.findViewById(R.id.breedA);
@@ -108,14 +109,87 @@ public class SellerAdapter extends RecyclerView.Adapter<SellerAdapter.ViewHolder
             color1 = itemView.findViewById(R.id.colorA);
             price = itemView.findViewById(R.id.priceA);
             owner = itemView.findViewById(R.id.ownerA);
-            mono = itemView.findViewById(R.id.monoA); // Reference to the TextView displaying phone number
+            mono = itemView.findViewById(R.id.monoA);
             gender1 = itemView.findViewById(R.id.genderA);
             vac2 = itemView.findViewById(R.id.vacciA);
             dew1 = itemView.findViewById(R.id.dewA);
             cer1 = itemView.findViewById(R.id.cerA);
             sell = itemView.findViewById(R.id.listA);
             imageView = itemView.findViewById(R.id.imgA);
-            deleteButton = itemView.findViewById(R.id.delButton);
+            editButton = itemView.findViewById(R.id.editButton);
         }
+    }
+
+    private void openEditDialog(int position) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(context);
+        LayoutInflater inflater = LayoutInflater.from(context);
+        View dialogView = inflater.inflate(R.layout.activity_edit_post, null);
+        builder.setView(dialogView);
+
+        EditText priceEditText = dialogView.findViewById(R.id.editPrice);
+        EditText monoEditText = dialogView.findViewById(R.id.editMono);
+        EditText vaccEditText = dialogView.findViewById(R.id.editVaccination);
+        EditText dewEditText = dialogView.findViewById(R.id.editDeworming);
+        EditText cerEditText = dialogView.findViewById(R.id.editCertificate);
+        EditText sellEditText = dialogView.findViewById(R.id.editList);
+        Button updateButton = dialogView.findViewById(R.id.buttonUpdate);
+        Button cancelButton = dialogView.findViewById(R.id.cancelUpdate);
+
+        String currentPrice = price.get(position);
+        String currentMono = mono.get(position);
+        String currentVacc = vac2.get(position);
+        String currentDew = dew1.get(position);
+        String currentCer = cer1.get(position);
+        String currentSell = sell.get(position);
+
+        priceEditText.setText(currentPrice);
+        monoEditText.setText(currentMono);
+        vaccEditText.setText(currentVacc);
+        dewEditText.setText(currentDew);
+        cerEditText.setText(currentCer);
+        sellEditText.setText(currentSell);
+
+        AlertDialog dialog = builder.create();
+        dialog.show();
+
+        updateButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                boolean isUpdated = dbHelper.updatePost(position + 1,
+                        priceEditText.getText().toString(),
+                        monoEditText.getText().toString(),
+                        vaccEditText.getText().toString(),
+                        dewEditText.getText().toString(),
+                        cerEditText.getText().toString(),
+                        sellEditText.getText().toString());
+
+                if (isUpdated) {
+                    Toast.makeText(context, "Pet details updated successfully", Toast.LENGTH_SHORT).show();
+
+                    // Update the data in the lists
+                    price.set(position, priceEditText.getText().toString());
+                    mono.set(position, monoEditText.getText().toString());
+                    vac2.set(position, vaccEditText.getText().toString());
+                    dew1.set(position, dewEditText.getText().toString());
+                    cer1.set(position, cerEditText.getText().toString());
+                    sell.set(position, sellEditText.getText().toString());
+
+                    // Notify adapter of the data change
+                    notifyDataSetChanged();
+
+                    dialog.dismiss();
+                } else {
+                    Toast.makeText(context, "Failed to update pet details", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+
+
+        cancelButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dialog.dismiss();
+            }
+        });
     }
 }

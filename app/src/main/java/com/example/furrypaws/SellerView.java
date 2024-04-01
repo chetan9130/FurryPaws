@@ -1,24 +1,27 @@
 package com.example.furrypaws;
 
-import android.database.Cursor;
-import android.os.Bundle;
-import android.widget.SearchView;
-import android.widget.TextView;
-import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.List;
 
-public class SellerView extends AppCompatActivity {
+import android.database.Cursor;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.SearchView;
+import android.widget.TextView;
+import android.widget.Toast;
+import java.util.ArrayList;
+
+public class SellerView extends AppCompatActivity implements SellerAdapter.OnEditClickListener {
     RecyclerView recyclerView;
     ArrayList<byte[]> images;
     ArrayList<String> type1, breed, age, color1, price, owner, mono, gender1, vac2, dew1, cer1, sell;
     DBHelper dbHelper;
     SellerAdapter adapter;
+    Button req;
+    SearchView searchView;
     TextView not1;
-SearchView searchView;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -39,9 +42,16 @@ SearchView searchView;
         cer1 = new ArrayList<>();
         sell = new ArrayList<>();
         images = new ArrayList<>();
-        searchView=findViewById(R.id.searchview);
 
         recyclerView = findViewById(R.id.recyclerview);
+        adapter = new SellerAdapter(this, images,type1, breed, age, color1, price, owner, mono, gender1, vac2, dew1, cer1, sell, dbHelper);
+        recyclerView.setAdapter(adapter);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        searchView = findViewById(R.id.searchview);
+        not1=findViewById(R.id.not1);
+
+        displaydata();
+
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String query) {
@@ -89,78 +99,50 @@ SearchView searchView;
                 filteredDew.add(dew1.get(i));
                 filteredCer.add(cer1.get(i));
                 filteredSell.add(sell.get(i));
-            }else {
-                Toast.makeText(this, "Not Found", Toast.LENGTH_SHORT).show();
             }
         }
-        adapter = new SellerAdapter(this, images, type1, breed, age, color1, price, owner, mono, gender1, vac2, dew1, cer1, sell);
-        recyclerView.setAdapter(adapter);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        adapter.setOnDeleteButtonClickListener(new SellerAdapter.OnDeleteButtonClickListener() {
-            @Override
-            public void onDeleteButtonClick(int position) {
-                deletePost(position);
-            }
-        });
-        not1 = findViewById(R.id.not1);
 
-        displayData();
+        adapter = new SellerAdapter(this, filteredImages, filteredType, filteredBreed, filteredAge,
+                filteredColor, filteredPrice, filteredOwner, filteredMono, filteredGender,
+                filteredVac, filteredDew, filteredCer, filteredSell, dbHelper);
+        recyclerView.setAdapter(adapter);
+
+        adapter.notifyDataSetChanged();
     }
 
-    private void displayData() {
-        Cursor cursor = dbHelper.getalldata();
+    private void displaydata() {
+        Cursor cursor = dbHelper.getdata();
 
         if (cursor.getCount() == 0) {
             Toast.makeText(this, "No Data to show", Toast.LENGTH_SHORT).show();
         } else {
-            while (cursor.moveToNext()) {
-                byte[] imageData = cursor.getBlob(cursor.getColumnIndexOrThrow("Image"));
-                images.add(imageData);
-
-                type1.add(cursor.getString(2));
-                breed.add(cursor.getString(3));
-                age.add(cursor.getString(4));
-                color1.add(cursor.getString(5));
-                price.add(cursor.getString(6));
-                owner.add(cursor.getString(7));
-                mono.add(cursor.getString(8));
-                gender1.add(cursor.getString(9));
-                vac2.add(cursor.getString(10));
-                dew1.add(cursor.getString(11));
-                cer1.add(cursor.getString(12));
-                sell.add(cursor.getString(13));
+            try {
+                while (cursor.moveToNext()) {
+                    byte[] imageData = cursor.getBlob(cursor.getColumnIndexOrThrow("Image"));
+                    images.add(imageData);
+                    type1.add(cursor.getString(2));
+                    breed.add(cursor.getString(3));
+                    age.add(cursor.getString(4));
+                    color1.add(cursor.getString(5));
+                    price.add(cursor.getString(6));
+                    owner.add(cursor.getString(7));
+                    mono.add(cursor.getString(8));
+                    gender1.add(cursor.getString(9));
+                    vac2.add(cursor.getString(10));
+                    dew1.add(cursor.getString(11));
+                    cer1.add(cursor.getString(12));
+                    sell.add(cursor.getString(13));
+                }
+            } finally {
+                cursor.close(); // Close the cursor to release its resources
             }
-            adapter.notifyDataSetChanged();
         }
     }
 
-    private void deletePost(int position) {
-        List<Integer> positions = new ArrayList<>();
-        positions.add(position);
-        boolean deleted = dbHelper.deletePosts(positions);
-
-        if (deleted) {
-            // Remove the item from the ArrayLists used in the adapter
-            images.remove(position);
-            type1.remove(position);
-            breed.remove(position);
-            age.remove(position);
-            color1.remove(position);
-            price.remove(position);
-            owner.remove(position);
-            mono.remove(position);
-            gender1.remove(position);
-            vac2.remove(position);
-            dew1.remove(position);
-            cer1.remove(position);
-            sell.remove(position);
-
-            // Notify the adapter that an item has been removed
-            adapter.notifyItemRemoved(position);
-
-            Toast.makeText(this, "Post deleted", Toast.LENGTH_SHORT).show();
-        } else {
-            Toast.makeText(this, "Failed to delete post", Toast.LENGTH_SHORT).show();
-        }
+    @Override
+    public void onEditClick(int position) {
+        // Handle edit click event here
+        // You can implement edit functionality or navigate to another activity for editing
+        // For example, you can show an AlertDialog or navigate to an EditActivity
     }
 }
