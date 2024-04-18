@@ -1,8 +1,11 @@
 package com.example.furrypaws;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.DialogInterface;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -11,8 +14,9 @@ import android.widget.TextView;
 
 public class Third extends AppCompatActivity {
     ImageButton imageButton,imageButton2,imageButton3,acc1;
-    Button vets,bn1,bn2,bn3;
+    Button vets,bn1,bn2,bn3,aboutus;
     //TextView tv1;
+    ImageButton call,email;
     DBHelper dbHelper;
 
     @Override
@@ -28,6 +32,9 @@ public class Third extends AppCompatActivity {
         bn3=findViewById(R.id.bn3);
         vets=findViewById(R.id.vets);
         acc1=findViewById(R.id.acc1);
+        aboutus=findViewById(R.id.aboutus);
+        call=findViewById(R.id.call);
+        email=findViewById(R.id.email);
         dbHelper=new DBHelper(this);
 
 
@@ -101,6 +108,44 @@ public class Third extends AppCompatActivity {
 
             }
         });
+        aboutus.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Create and show a dialog box with application information
+                showAboutUsDialog();
+            }
+        });
+        call.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i=new Intent(Intent.ACTION_DIAL);
+                i.setData(Uri.parse("tel: +91 9767380225"));
+                startActivity(i);
+            }
+        });
+        email.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i=new Intent(Intent.ACTION_SEND);
+                i.setType("message/rfc822");
+                i.putExtra(Intent.EXTRA_EMAIL, new String[]{"furry.paws.app@gmail.com"});
+                startActivity(i);
+            }
+        });
 
+
+    }
+    private void showAboutUsDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("About Furry Paws")
+                .setMessage("Furry Paws is a pet care application that provides various services for pet owners. It allows users to access information on dogs, cats, birds, find veterinarians, get expert advice, and more.")
+                .setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) {
+                        // OK button clicked, dismiss the dialog
+                        dialog.dismiss();
+                    }
+                })
+                .setIcon(android.R.drawable.ic_dialog_email)
+                .show();
     }
 }

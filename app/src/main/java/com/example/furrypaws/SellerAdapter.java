@@ -54,6 +54,9 @@ public class SellerAdapter extends RecyclerView.Adapter<SellerAdapter.NewViewHol
 
     @Override
     public void onBindViewHolder(@NonNull NewViewHolder holder, int position) {
+        // Log position for debugging
+        Log.d("SellerAdapter", "onBindViewHolder: position = " + position);
+
         holder.type1.setText(type1.get(position));
         holder.breed.setText(breed.get(position));
         holder.age.setText(age.get(position));
@@ -105,7 +108,7 @@ public class SellerAdapter extends RecyclerView.Adapter<SellerAdapter.NewViewHol
     public static class NewViewHolder extends RecyclerView.ViewHolder {
         TextView type1, breed, age, color1, price, owner, mono, gender1, vac2, dew1, cer1, sell;
         ImageView imageView;
-        Button editButton,delButton;
+        Button editButton, delButton;
 
         public NewViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -124,10 +127,14 @@ public class SellerAdapter extends RecyclerView.Adapter<SellerAdapter.NewViewHol
             imageView = itemView.findViewById(R.id.imgA);
             editButton = itemView.findViewById(R.id.editButton);
             delButton = itemView.findViewById(R.id.delButton);
+
         }
     }
 
     private void openEditDialog(int position) {
+
+        Log.d("SellerAdapter", "openEditDialog: position = " + position);
+
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         LayoutInflater inflater = LayoutInflater.from(context);
         View dialogView = inflater.inflate(R.layout.activity_edit_post, null);
@@ -162,9 +169,15 @@ public class SellerAdapter extends RecyclerView.Adapter<SellerAdapter.NewViewHol
         updateButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Log.d("SellerAdapter", "Update button clicked");
+                // Log the position when update button is clicked
+                Log.d("SellerAdapter", "Update button clicked for position: " + position);
 
-                boolean isUpdated = dbHelper.updatePost(position + 1,
+                int adapterPosition = position;
+                if (adapterPosition == RecyclerView.NO_POSITION) {
+                    return;
+                }
+
+                boolean isUpdated = dbHelper.updatePost(adapterPosition,
                         priceEditText.getText().toString(),
                         monoEditText.getText().toString(),
                         vaccEditText.getText().toString(),
@@ -174,12 +187,20 @@ public class SellerAdapter extends RecyclerView.Adapter<SellerAdapter.NewViewHol
 
                 if (isUpdated) {
                     Toast.makeText(context, "Pet details updated successfully", Toast.LENGTH_SHORT).show();
-                    price.set(position, priceEditText.getText().toString());
-                    mono.set(position, monoEditText.getText().toString());
-                    vac2.set(position, vaccEditText.getText().toString());
-                    dew1.set(position, dewEditText.getText().toString());
-                    cer1.set(position, cerEditText.getText().toString());
-                    sell.set(position, sellEditText.getText().toString());
+                    // Update the data at the correct position in the lists
+                    price.set(adapterPosition, priceEditText.getText().toString());
+                    mono.set(adapterPosition, monoEditText.getText().toString());
+                    vac2.set(adapterPosition, vaccEditText.getText().toString());
+                    dew1.set(adapterPosition, dewEditText.getText().toString());
+                    cer1.set(adapterPosition, cerEditText.getText().toString());
+                    sell.set(adapterPosition, sellEditText.getText().toString());
+                    boolean atUpdated = dbHelper.updatePost(adapterPosition,
+                            priceEditText.getText().toString(),
+                            monoEditText.getText().toString(),
+                            vaccEditText.getText().toString(),
+                            dewEditText.getText().toString(),
+                            cerEditText.getText().toString(),
+                            sellEditText.getText().toString());
                     notifyDataSetChanged();
                     dialog.dismiss();
                 } else {
@@ -188,7 +209,6 @@ public class SellerAdapter extends RecyclerView.Adapter<SellerAdapter.NewViewHol
             }
         });
 
-
         cancelButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -196,14 +216,18 @@ public class SellerAdapter extends RecyclerView.Adapter<SellerAdapter.NewViewHol
             }
         });
     }
+
     private void openDeleteDialog(int position) {
+        // Log the position when opening the delete dialog
+        Log.d("SellerAdapter", "openDeleteDialog: position = " + position);
+
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setTitle("Confirm Deletion");
         builder.setMessage("Are you sure you want to delete this pet?");
         builder.setPositiveButton("Delete", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
-                boolean isDeleted = dbHelper.deletePost(position + 1);
+                boolean isDeleted = dbHelper.deletePost(position +1);
                 if (isDeleted) {
                     Toast.makeText(context, "Pet deleted successfully", Toast.LENGTH_SHORT).show();
                     // Remove the item from all lists

@@ -11,7 +11,7 @@ import android.widget.TextView;
 
 public class SellerAccount extends AppCompatActivity {
     Button bn1, logout;
-  //  TextView email;
+   TextView email;
 
 
     @Override
@@ -20,14 +20,15 @@ public class SellerAccount extends AppCompatActivity {
         setContentView(R.layout.activity_seller_account);
         bn1 = findViewById(R.id.bn1);
         logout = findViewById(R.id.logout);
+        email = findViewById(R.id.email);
+        Intent intent = getIntent();
+        if (intent != null) {
+            String e = intent.getStringExtra("KEY_USERNAME");
+            if (e != null) {
+                email.setText(e);
+            }
+        }
 
-       // email = findViewById(R.id.email);
-        //Intent intent=getIntent();
-        //String e = getIntent().getStringExtra("kusername");
-
-
-        // String name = e.getString("kusername");
-      //  email.setText(e);
 
         bn1.setOnClickListener(new View.OnClickListener() {
             @Override

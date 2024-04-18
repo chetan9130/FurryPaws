@@ -182,7 +182,7 @@ public class DBHelper extends SQLiteOpenHelper {
         try {
             int rowsAffected = FP.update("dogs", contentValues, "Id=?", new String[]{String.valueOf(id)});
             Log.d("UpdatePost", "Rows affected: " + rowsAffected);
-            return rowsAffected > 0;
+            return rowsAffected >=0 ;
         } catch (Exception e) {
             Log.d("UpdatePost", "Error updating post: " + e.getMessage());
             return false;
@@ -215,7 +215,7 @@ public class DBHelper extends SQLiteOpenHelper {
     public boolean deletePost(int id) {
         SQLiteDatabase FP = this.getWritableDatabase();
         int result = FP.delete("dogs", "Id=?", new String[]{String.valueOf(id)});
-        return result > 0;
+        return result >= 0;
     }
 
 

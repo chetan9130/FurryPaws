@@ -133,18 +133,18 @@ public class birds extends AppCompatActivity {
                 byte[] imageData = cursor.getBlob(cursor.getColumnIndexOrThrow("Image"));
                 images.add(imageData); // Add image data to the list
                // images.add(cursor.getBlob(0));
-                type1.add(cursor.getString(1));
-                breed.add(cursor.getString(2));
-                age.add(cursor.getString(3));
-                color1.add(cursor.getString(4));
-                price.add(cursor.getString(5));
-                owner.add(cursor.getString(6));
-                mono.add(cursor.getString(7));
-                gender1.add(cursor.getString(8));
-                vac2.add(cursor.getString(9));
-                dew1.add(cursor.getString(10));
-                cer1.add(cursor.getString(11));
-                sell.add(cursor.getString(12));
+                type1.add(cursor.getString(2));
+                breed.add(cursor.getString(3));
+                age.add(cursor.getString(4));
+                color1.add(cursor.getString(5));
+                price.add(cursor.getString(6));
+                owner.add(cursor.getString(7));
+                mono.add(cursor.getString(8));
+                gender1.add(cursor.getString(9));
+                vac2.add(cursor.getString(10));
+                dew1.add(cursor.getString(11));
+                cer1.add(cursor.getString(12));
+                sell.add(cursor.getString(13));
             }
             adapter.notifyDataSetChanged();
         }

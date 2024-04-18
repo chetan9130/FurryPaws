@@ -48,8 +48,10 @@ public class dog extends AppCompatActivity implements PetsAdapter.OnContactClick
         images = new ArrayList<>();
 
         recyclerView = findViewById(R.id.recyclerview);
+
         adapter = new PetsAdapter(this, images,type1, breed, age, color1, price, owner, mono, gender1, vac2, dew1, cer1, sell);
         recyclerView.setAdapter(adapter);
+        adapter.setOnContactClickListener(this);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         searchView = findViewById(R.id.searchview);
         not1=findViewById(R.id.not1);

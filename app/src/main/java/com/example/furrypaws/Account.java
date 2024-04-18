@@ -37,7 +37,13 @@ public class Account extends AppCompatActivity {
        bn1.setOnClickListener(new View.OnClickListener() {
            @Override
            public void onClick(View v) {
+
+
                Intent i=new Intent(Account.this, SellerHome.class);
+               String username=email.getText().toString();
+               Bundle bundle = new Bundle();
+               bundle.putString("KEY_USERNAME", username);
+               intent.putExtras(bundle);
                startActivity(i);
            }
        });

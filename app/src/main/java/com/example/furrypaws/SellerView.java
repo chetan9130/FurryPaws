@@ -111,7 +111,7 @@ public class SellerView extends AppCompatActivity implements SellerAdapter.OnEdi
     }
 
     private void displaydata() {
-        Cursor cursor = dbHelper.getdata();
+        Cursor cursor = dbHelper.getalldata();
 
         if (cursor.getCount() == 0) {
             Toast.makeText(this, "No Data to show", Toast.LENGTH_SHORT).show();

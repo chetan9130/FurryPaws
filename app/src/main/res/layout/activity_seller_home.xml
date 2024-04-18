@@ -44,7 +44,7 @@
       android:textColor="@color/black"
       android:textSize="24dp"
       android:layout_centerHorizontal="true"
-      android:layout_marginTop="400sp"
+      android:layout_marginTop="460dp"
       android:backgroundTint="#FFD5D5"/>
 
   <Button
@@ -55,7 +55,7 @@
       android:textColor="@color/black"
       android:layout_centerHorizontal="true"
       android:backgroundTint="#FFD5D5"
-      android:layout_marginTop="460dp"
+      android:layout_marginTop="530dp"
       android:textSize="24dp"/>
   <ImageButton
       android:id="@+id/acc1"
@@ -82,13 +82,48 @@
       android:textColor="@color/black"
       android:backgroundTint="#FFD5D5"
       android:id="@+id/exp"
-      android:layout_marginTop="520sp"/>
+      android:layout_marginTop="600sp"/>
+  <Button
+      android:id="@+id/aboutus"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:textColor="@color/black"
+      android:text="About Us"
+      android:backgroundTint="#FFD5D5"
+      android:layout_marginTop="670dp"
+      android:textSize="28dp"/>
+  <ImageButton
+      android:id="@+id/email"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="735sp"
+
+      android:src="@drawable/baseline_email_24"
+      android:layout_marginLeft="25dp"/>
   <TextView
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
-      android:text="About Us"
-      android:textSize="24dp"
+      android:text=": furry.paws.app@gmail.com"
+      android:layout_marginTop="735dp"
       android:textColor="@color/black"
-      android:layout_centerHorizontal="true"
-      android:layout_marginTop="580dp"/>
+      android:layout_marginLeft="80sp"
+      android:textSize="25dp"/>
+
+  <TextView
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text=": 9767380225"
+      android:layout_marginLeft="80sp"
+      android:layout_marginTop="794dp"
+      android:textColor="@color/black"
+      android:textSize="25dp"/>
+  <ImageButton
+      android:id="@+id/call"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="790dp"
+
+      android:src="@drawable/baseline_call_24"
+      android:layout_marginLeft="25dp"/>
+
 </RelativeLayout>
